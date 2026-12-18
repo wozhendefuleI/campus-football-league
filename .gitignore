@@ -1,0 +1,24 @@
+# 生产数据与凭据 —— 绝不入库
+server/league/league.json
+server/league/league.config.json
+server/league/backups/
+server/league/access/
+server/league/prod_event.json
+
+# 日志与临时产物
+*.log
+*.bak*
+*_bak*
+nohup.out
+dev_err.log
+dev_out.log
+
+# 本地调试脚本（下划线开头的内部工具）
+server/league/_*.js
+server/tests/_*.py
+server/tests/_*.js
+server/tests/_tmp/
+
+# 系统文件
+.DS_Store
+Thumbs.db

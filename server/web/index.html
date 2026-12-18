@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>校园足球赛 · 赛事中心</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="btn sm ghost no-shot" id="btnBack" style="display:none;padding:6px 10px">← 返回</button>
+    <div class="brand">
+      <h1 id="evName">赛事中心</h1>
+      <div class="sub" id="evMeta">加载中…</div>
+    </div>
+    <div class="acts no-shot">
+      <button class="btn sm ghost" id="btnRules" title="赛事规则">规则</button>
+      <button class="btn sm ghost" id="btnCal" title="把赛程加入手机日历">日历</button>
+    <button class="btn sm ghost" id="btnPrint" title="打印当前视图">打印</button>
+    <button class="btn sm ghost" id="btnShot" title="隐藏按钮只留数据，方便截图">截图</button>
+      <button class="btn sm ghost" id="btnRefresh">刷新</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-bar" id="noticeBar" style="display:none"></div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="foot">
+  <div id="footText">校园足球赛组委会</div>
+  <div class="upd">数据更新：<span id="updTime">—</span> · 每 30 秒自动刷新</div>
+  <div class="shot-mark" id="shotMark">— 校园足球赛 · 赛况速递 —</div>
+</footer>
+
+<!-- 口令 -->
+<div class="mask" id="gateMask">
+  <div class="dialog">
+    <h3>请输入访问口令</h3>
+    <p>该赛事设置了访问口令，请向赛事组织者索取。</p>
+    <form id="gateForm">
+      <input type="text" id="gateInput" placeholder="访问口令" autocomplete="off" style="margin-bottom:12px">
+      <div style="display:flex;gap:8px">
+        <button class="btn primary" type="submit" style="flex:1">进入</button>
+        <button class="btn ghost" type="button" id="gateBack">返回</button>
+      </div>
+    </form>
+    <p style="margin:12px 0 0;font-size:11.5px" id="gateTip">提示：原型口令是 <b>2026</b></p>
+  </div>
+</div>
+
+<!-- 比赛详情 -->
+<div class="mask" id="matchMask">
+  <div class="dialog" id="matchBody"></div>
+</div>
+
+<!-- 规则 -->
+<div class="mask" id="rulesMask">
+  <div class="dialog" id="rulesBody"></div>
+</div>
+
+<button id="exitShot" title="退出截图模式">✕ 退出截图</button>
+<span id="autoHint" style="position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:11.5px;color:var(--cyan);opacity:0;transition:opacity .4s;pointer-events:none">已自动更新</span>
+    <div class="toast" id="toast"></div>
+
+<script src="api.js"></script><script src="compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+

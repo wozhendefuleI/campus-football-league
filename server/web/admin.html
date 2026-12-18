@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>校园足球赛 · 管理台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>赛事管理台</h1>
+      <div class="sub"><span id="subLine">管理员</span> <span id="saveState" class="save-state">—</span></div>
+    </div>
+    <div class="acts">
+      <a class="btn sm ghost" href="index.html" target="_blank">看观众端</a>
+      <button class="btn sm ghost" id="btnLogout">退出</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="admin-nav" id="nav">
+    <a data-p="events" class="on">赛事</a>
+    <a data-p="draw">抽签</a>
+    <a data-p="quick">速录台</a>
+    <a data-p="config">自定义中心</a>
+    <a data-p="audit">操作记录</a>
+    <a data-p="backup">备份</a>
+  </nav>
+  <div id="app"></div>
+</main>
+
+<!-- 登录 -->
+<div class="mask on" id="loginMask">
+  <div class="dialog">
+    <h3>管理员登录</h3>
+    <p>密码由你自己设定；服务端哈希存储，不会出现在页面里。</p>
+    <form id="loginForm">
+      <input type="password" id="pwd" placeholder="管理员密码" style="margin-bottom:12px">
+      <button class="btn primary" style="width:100%" type="submit">登录</button>
+    </form>
+    <p style="margin:12px 0 0;font-size:11.5px">原型：随便输 6 位以上即可进入</p>
+  </div>
+</div>
+
+<!-- 建赛向导 -->
+<div class="mask" id="wizMask">
+  <div class="dialog wide">
+    <div class="panel-h"><h3 style="margin:0;font-size:17px">新建赛事</h3><div class="sp"></div>
+      <button class="btn sm ghost" id="wizClose">关闭</button></div>
+    <div class="steps" id="wizSteps"></div>
+    <div id="wizBody"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn ghost" id="wizPrev">上一步</button>
+      <div style="flex:1"></div>
+      <button class="btn primary" id="wizNext">下一步</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="mask" id="dlgMask">
+  <div class="dialog wide" id="dlgBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="mock.js"></script><script src="api.js"></script><script src="compat.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+
+
+

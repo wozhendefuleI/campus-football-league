@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>现场录分 · 校园足球赛</title>
+<style>
+:root{--bg:#070b16;--panel:rgba(18,26,45,.78);--line:rgba(34,211,238,.18);--cyan:#22d3ee;--txt:#dfe7f5;--dim:#8b9bb4;--ok:#34d399;--warn:#f5b942;--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2,#1c2740)}
+header h1{font-size:16px;flex:1}
+.btn{border:1px solid var(--line);background:rgba(34,211,238,.07);color:var(--txt);border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+.btn.pri{border-color:rgba(34,211,238,.4);color:var(--cyan);font-weight:700}
+.btn.gh{background:transparent;border-color:rgba(255,255,255,.12);color:var(--dim)}
+.mask{position:fixed;inset:0;background:rgba(4,7,15,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mask.on{display:flex}
+.dlg{background:#0d1526;border:1px solid var(--line);border-radius:12px;padding:18px;width:100%;max-width:340px}
+.dlg h3{font-size:15px;margin-bottom:12px}
+.dlg input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0a1120;color:var(--txt);font-size:16px;margin-bottom:12px}
+#list{padding:12px 14px 90px;display:flex;flex-direction:column;gap:10px}
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.fx .who{flex:1;min-width:0}
+.fx .t{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx .m{font-size:11.5px;color:var(--dim);margin-top:2px}
+.fx .sc{font-size:18px;font-weight:700;color:var(--cyan);min-width:56px;text-align:center}
+.fx.done{opacity:.45}
+.fx.done .sc{color:var(--ok)}
+.fx .go{border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.1);color:var(--cyan);border-radius:8px;padding:9px 13px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fx .go.fin{border-color:rgba(139,155,184,.4);background:rgba(139,155,184,.1);color:var(--dim)}
+#board{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:40}
+#board.on{display:flex}
+#board .bh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1c2740}
+#board .bh h2{font-size:15px;flex:1;text-align:center}
+#board .bh .x{background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;padding:4px 10px}
+.bscore{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 10px 6px}
+.bscore .side{flex:1;text-align:center}
+.bscore .nm{font-size:15px;color:var(--dim);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bscore .v{font-size:64px;font-weight:800;line-height:1;color:var(--cyan)}
+.bscore .vs{color:var(--dim);font-size:20px;padding-top:26px}
+.brow{display:flex;gap:12px;padding:10px 14px}
+.brow .btn{flex:1;font-size:20px;font-weight:800;padding:20px 0;border-radius:12px}
+.brow .btn:active{transform:scale(.97)}
+.meta{display:flex;gap:8px;padding:4px 14px 0}
+.meta select{flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0a1120;color:var(--txt);font-size:14px}
+.saverow{display:flex;gap:10px;padding:14px}
+.saverow .btn{flex:2.2;font-size:16px;font-weight:700;padding:14px 0}
+.saverow .btn.gh{flex:1}
+.gplayer{padding:4px 14px 14px}
+.mrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.ltag{font-size:11px;padding:1.5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.03em;font-weight:600;
+  background:rgba(139,155,184,.14);color:var(--dim);border:1px solid rgba(255,255,255,.1)}
+.ltag.dt{background:rgba(34,211,238,.12);color:var(--cyan);border-color:rgba(34,211,238,.35);font-weight:700}
+.ltag.f1{background:rgba(56,189,248,.16);color:#7dd3fc;border-color:rgba(56,189,248,.4);font-weight:700}
+.ltag.f2{background:rgba(251,146,60,.16);color:#fdba74;border-color:rgba(251,146,60,.4);font-weight:700}
+.ltag.st-done{background:rgba(52,211,153,.14);color:#4ade80;border-color:rgba(52,211,153,.3);font-weight:700}
+.ltag.st-pp{background:rgba(239,68,68,.13);color:#fca5a5;border-color:rgba(239,68,68,.3);font-weight:700}
+.gplayer input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0a1120;color:var(--txt);font-size:14px}
+.glist{margin-top:8px;display:flex;flex-direction:column;gap:6px;max-height:130px;overflow:auto}
+.gitem{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px}
+.gitem .del{margin-left:auto;color:var(--red);background:none;border:none;cursor:pointer;font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#12304a;border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+.empty{padding:60px 20px;text-align:center;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏃 现场录分</h1>
+  <button class="btn gh" id="bGrp">全部组</button>
+  <button class="btn gh" id="bOut">退出</button>
+</header>
+<div class="mask on" id="loginMask">
+  <div class="dlg">
+    <h3>输入管理密码</h3>
+    <form id="loginForm">
+      <input type="password" id="pwd" autocomplete="current-password">
+      <button class="btn pri" style="width:100%;padding:12px 0;font-size:15px" type="submit">进入</button>
+    </form>
+  </div>
+</div>
+<div id="list"><div class="empty">加载中…</div></div>
+
+<div id="board">
+  <div class="bh"><button class="x" id="bBack">←</button><h2 id="bTitle">录比分</h2><span style="width:34px"></span></div>
+  <div class="bscore">
+    <div class="side"><div class="nm" id="bH">主队</div><div class="v" id="vH">0</div></div>
+    <div class="vs">:</div>
+    <div class="side"><div class="nm" id="bA">客队</div><div class="v" id="vA">0</div></div>
+  </div>
+  <div class="brow">
+    <button class="btn" id="bH1">＋1 主队</button>
+    <button class="btn" id="bA1">＋1 客队</button>
+  </div>
+  <div class="brow">
+    <button class="btn gh" id="bHU">− 主队</button>
+    <button class="btn gh" id="bAU">− 客队</button>
+  </div>
+  <div class="meta">
+    <select id="bSt"><option value="scheduled">未开始</option><option value="finished">完赛</option><option value="postponed">延期</option></select>
+  </div>
+  <div class="gplayer" id="gpl">
+    <input id="gName" placeholder="进球人（可选，录完点添加）">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn gh" id="gAddH" style="flex:1">记主队进球</button>
+      <button class="btn gh" id="gAddA" style="flex:1">记客队进球</button>
+    </div>
+    <div class="glist" id="gList"></div>
+  </div>
+  <div style="flex:1"></div>
+  <div class="saverow">
+    <button class="btn gh" id="bSkip">跳过</button>
+    <button class="btn pri" id="bSave">保存并下一场</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="api.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
