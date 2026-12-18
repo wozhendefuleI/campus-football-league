@@ -1,0 +1,1071 @@
+{
+  "events": [
+    {
+      "id": "e-sample001",
+      "name": "示例杯 · 三年级班级联赛",
+      "status": "ongoing",
+      "startDate": "2026-03-10",
+      "endDate": "2026-03-20",
+      "venue": "学校操场",
+      "rev": 5,
+      "publishedRev": 6,
+      "config": {
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        },
+        "groupDrawAllowed": true,
+        "maxScore": 99,
+        "format": "group",
+        "discipline": {
+          "yellowToSuspend": 3,
+          "redSuspendGames": 1
+        },
+        "sched": {
+          "slotMinutes": 40,
+          "gapMinutes": 10,
+          "teamGapMinutes": 60,
+          "maxPerTeamPerDay": 1,
+          "windows": "15:00-17:30",
+          "dates": [
+            "2026-03-10",
+            "2026-03-12",
+            "2026-03-14"
+          ]
+        },
+        "labels": {
+          "footer": "示例小学体育组",
+          "roundPrefix": "第",
+          "roundSuffix": "轮"
+        },
+        "show": {
+          "kickoff": true,
+          "pitch": true,
+          "goals": true,
+          "tieRank": 0
+        },
+        "columns": {
+          "played": 1,
+          "win": 1,
+          "draw": 1,
+          "loss": 1,
+          "gf": 1,
+          "ga": 0,
+          "gd": 1,
+          "pts": 1
+        },
+        "notice": "示例公告：雨天改到体育馆，请留意班级群通知"
+      },
+      "pitches": [
+        {
+          "id": "p1",
+          "name": "场地①",
+          "order": 1
+        },
+        {
+          "id": "p2",
+          "name": "场地②",
+          "order": 2
+        }
+      ],
+      "koConfig": {
+        "mode": "rank",
+        "groupCount": 2,
+        "advance": 2,
+        "third": false
+      },
+      "groups": [
+        {
+          "id": "g-a",
+          "name": "三年级A组",
+          "slotCount": 4,
+          "advance": 2,
+          "subGroups": [
+            {
+              "id": "A",
+              "name": "A"
+            }
+          ],
+          "teams": [
+            {
+              "id": "t-a1",
+              "slot": "A1",
+              "subGroupId": "A",
+              "name": "三年1班",
+              "pot": 1
+            },
+            {
+              "id": "t-a2",
+              "slot": "A2",
+              "subGroupId": "A",
+              "name": "三年2班",
+              "pot": 1
+            },
+            {
+              "id": "t-a3",
+              "slot": "A3",
+              "subGroupId": "A",
+              "name": "三年3班",
+              "pot": 1
+            },
+            {
+              "id": "t-a4",
+              "slot": "A4",
+              "subGroupId": "A",
+              "name": "三年4班",
+              "pot": 1
+            }
+          ]
+        },
+        {
+          "id": "g-b",
+          "name": "三年级B组",
+          "slotCount": 4,
+          "advance": 2,
+          "subGroups": [
+            {
+              "id": "B",
+              "name": "B"
+            }
+          ],
+          "teams": [
+            {
+              "id": "t-b1",
+              "slot": "B1",
+              "subGroupId": "B",
+              "name": "三年5班",
+              "pot": 1
+            },
+            {
+              "id": "t-b2",
+              "slot": "B2",
+              "subGroupId": "B",
+              "name": "三年6班",
+              "pot": 1
+            },
+            {
+              "id": "t-b3",
+              "slot": "B3",
+              "subGroupId": "B",
+              "name": "三年7班",
+              "pot": 1
+            },
+            {
+              "id": "t-b4",
+              "slot": "B4",
+              "subGroupId": "B",
+              "name": "三年8班",
+              "pot": 1
+            }
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "f-001",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 1,
+          "seq": 1,
+          "homeTeamId": "t-a1",
+          "awayTeamId": "t-a2",
+          "pitchId": "p1",
+          "kickoff": "2026-03-10T15:00:00+08:00",
+          "status": "finished",
+          "homeScore": 2,
+          "awayScore": 1,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [
+            {
+              "side": "home",
+              "no": "7",
+              "player": "王小虎",
+              "min": 12,
+              "og": false
+            },
+            {
+              "side": "home",
+              "no": "9",
+              "player": "李小明",
+              "min": 25,
+              "og": false
+            },
+            {
+              "side": "away",
+              "no": "10",
+              "player": "赵小刚",
+              "min": 30,
+              "og": false
+            }
+          ],
+          "cards": [
+            {
+              "side": "away",
+              "no": "4",
+              "player": "钱小多",
+              "type": "yellow"
+            }
+          ],
+          "note": "",
+          "updatedAt": "2026-03-10T15:40:00.000Z",
+          "autoGroup": true
+        },
+        {
+          "id": "f-002",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 1,
+          "seq": 2,
+          "homeTeamId": "t-a3",
+          "awayTeamId": "t-a4",
+          "pitchId": "p2",
+          "kickoff": "2026-03-10T15:00:00+08:00",
+          "status": "finished",
+          "homeScore": 0,
+          "awayScore": 0,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": "2026-03-10T15:40:00.000Z",
+          "autoGroup": true
+        },
+        {
+          "id": "f-003",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 1,
+          "seq": 3,
+          "homeTeamId": "t-b1",
+          "awayTeamId": "t-b2",
+          "pitchId": "p1",
+          "kickoff": "2026-03-10T16:00:00+08:00",
+          "status": "finished",
+          "homeScore": 3,
+          "awayScore": 2,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [
+            {
+              "side": "home",
+              "no": "11",
+              "player": "孙小雨",
+              "min": 8,
+              "og": false
+            },
+            {
+              "side": "home",
+              "no": "11",
+              "player": "孙小雨",
+              "min": 22,
+              "og": false
+            },
+            {
+              "side": "away",
+              "no": "7",
+              "player": "周小舟",
+              "min": 15,
+              "og": false
+            },
+            {
+              "side": "away",
+              "no": "7",
+              "player": "周小舟",
+              "min": 28,
+              "og": false
+            },
+            {
+              "side": "home",
+              "no": "6",
+              "player": "吴小风",
+              "min": 31,
+              "og": false
+            }
+          ],
+          "cards": [],
+          "note": "",
+          "updatedAt": "2026-03-10T15:40:00.000Z",
+          "autoGroup": true
+        },
+        {
+          "id": "f-004",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 1,
+          "seq": 4,
+          "homeTeamId": "t-b3",
+          "awayTeamId": "t-b4",
+          "pitchId": "p2",
+          "kickoff": "2026-03-10T16:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-005",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 2,
+          "seq": 5,
+          "homeTeamId": "t-a1",
+          "awayTeamId": "t-a3",
+          "pitchId": "p1",
+          "kickoff": "2026-03-12T15:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-006",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 2,
+          "seq": 6,
+          "homeTeamId": "t-a2",
+          "awayTeamId": "t-a4",
+          "pitchId": "p2",
+          "kickoff": "2026-03-12T15:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-007",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 2,
+          "seq": 7,
+          "homeTeamId": "t-b1",
+          "awayTeamId": "t-b3",
+          "pitchId": "p1",
+          "kickoff": "2026-03-12T16:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-008",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 2,
+          "seq": 8,
+          "homeTeamId": "t-b2",
+          "awayTeamId": "t-b4",
+          "pitchId": "p2",
+          "kickoff": "2026-03-12T16:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-009",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 3,
+          "seq": 9,
+          "homeTeamId": "t-a1",
+          "awayTeamId": "t-a4",
+          "pitchId": "p1",
+          "kickoff": "2026-03-14T15:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-010",
+          "groupId": "g-a",
+          "subGroupId": "A",
+          "stage": "group",
+          "round": 3,
+          "seq": 10,
+          "homeTeamId": "t-a2",
+          "awayTeamId": "t-a3",
+          "pitchId": "p2",
+          "kickoff": "2026-03-14T15:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-011",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 3,
+          "seq": 11,
+          "homeTeamId": "t-b1",
+          "awayTeamId": "t-b4",
+          "pitchId": "p1",
+          "kickoff": "2026-03-14T16:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        },
+        {
+          "id": "f-012",
+          "groupId": "g-b",
+          "subGroupId": "B",
+          "stage": "group",
+          "round": 3,
+          "seq": 12,
+          "homeTeamId": "t-b2",
+          "awayTeamId": "t-b3",
+          "pitchId": "p2",
+          "kickoff": "2026-03-14T16:00:00+08:00",
+          "status": "scheduled",
+          "homeScore": null,
+          "awayScore": null,
+          "extraHome": null,
+          "extraAway": null,
+          "penHome": null,
+          "penAway": null,
+          "abandoned": null,
+          "goals": [],
+          "cards": [],
+          "note": "",
+          "updatedAt": null,
+          "autoGroup": true
+        }
+      ],
+      "published": {
+        "name": "示例杯 · 三年级班级联赛",
+        "startDate": "2026-03-10",
+        "endDate": "2026-03-20",
+        "venue": "学校操场",
+        "config": {
+          "points": {
+            "win": 3,
+            "draw": 1,
+            "loss": 0
+          },
+          "groupDrawAllowed": true,
+          "maxScore": 99,
+          "format": "group",
+          "discipline": {
+            "yellowToSuspend": 3,
+            "redSuspendGames": 1
+          },
+          "sched": {
+            "slotMinutes": 40,
+            "gapMinutes": 10,
+            "teamGapMinutes": 60,
+            "maxPerTeamPerDay": 1,
+            "windows": "15:00-17:30",
+            "dates": [
+              "2026-03-10",
+              "2026-03-12",
+              "2026-03-14"
+            ]
+          },
+          "labels": {
+            "footer": "示例小学体育组",
+            "roundPrefix": "第",
+            "roundSuffix": "轮"
+          },
+          "show": {
+            "kickoff": true,
+            "pitch": true,
+            "goals": true,
+            "tieRank": 0
+          },
+          "columns": {
+            "played": 1,
+            "win": 1,
+            "draw": 1,
+            "loss": 1,
+            "gf": 1,
+            "ga": 0,
+            "gd": 1,
+            "pts": 1
+          },
+          "notice": "示例公告：雨天改到体育馆，请留意班级群通知"
+        },
+        "pitches": [
+          {
+            "id": "p1",
+            "name": "场地①",
+            "order": 1
+          },
+          {
+            "id": "p2",
+            "name": "场地②",
+            "order": 2
+          }
+        ],
+        "groups": [
+          {
+            "id": "g-a",
+            "name": "三年级A组",
+            "slotCount": 4,
+            "advance": 2,
+            "subGroups": [
+              {
+                "id": "A",
+                "name": "A"
+              }
+            ],
+            "teams": [
+              {
+                "id": "t-a1",
+                "slot": "A1",
+                "subGroupId": "A",
+                "name": "三年1班",
+                "pot": 1
+              },
+              {
+                "id": "t-a2",
+                "slot": "A2",
+                "subGroupId": "A",
+                "name": "三年2班",
+                "pot": 1
+              },
+              {
+                "id": "t-a3",
+                "slot": "A3",
+                "subGroupId": "A",
+                "name": "三年3班",
+                "pot": 1
+              },
+              {
+                "id": "t-a4",
+                "slot": "A4",
+                "subGroupId": "A",
+                "name": "三年4班",
+                "pot": 1
+              }
+            ]
+          },
+          {
+            "id": "g-b",
+            "name": "三年级B组",
+            "slotCount": 4,
+            "advance": 2,
+            "subGroups": [
+              {
+                "id": "B",
+                "name": "B"
+              }
+            ],
+            "teams": [
+              {
+                "id": "t-b1",
+                "slot": "B1",
+                "subGroupId": "B",
+                "name": "三年5班",
+                "pot": 1
+              },
+              {
+                "id": "t-b2",
+                "slot": "B2",
+                "subGroupId": "B",
+                "name": "三年6班",
+                "pot": 1
+              },
+              {
+                "id": "t-b3",
+                "slot": "B3",
+                "subGroupId": "B",
+                "name": "三年7班",
+                "pot": 1
+              },
+              {
+                "id": "t-b4",
+                "slot": "B4",
+                "subGroupId": "B",
+                "name": "三年8班",
+                "pot": 1
+              }
+            ]
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "f-001",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 1,
+            "seq": 1,
+            "homeTeamId": "t-a1",
+            "awayTeamId": "t-a2",
+            "pitchId": "p1",
+            "kickoff": "2026-03-10T15:00:00+08:00",
+            "status": "finished",
+            "homeScore": 2,
+            "awayScore": 1,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [
+              {
+                "side": "home",
+                "no": "7",
+                "player": "王小虎",
+                "min": 12,
+                "og": false
+              },
+              {
+                "side": "home",
+                "no": "9",
+                "player": "李小明",
+                "min": 25,
+                "og": false
+              },
+              {
+                "side": "away",
+                "no": "10",
+                "player": "赵小刚",
+                "min": 30,
+                "og": false
+              }
+            ],
+            "cards": [
+              {
+                "side": "away",
+                "no": "4",
+                "player": "钱小多",
+                "type": "yellow"
+              }
+            ],
+            "note": "",
+            "updatedAt": "2026-03-10T15:40:00.000Z",
+            "autoGroup": true
+          },
+          {
+            "id": "f-002",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 1,
+            "seq": 2,
+            "homeTeamId": "t-a3",
+            "awayTeamId": "t-a4",
+            "pitchId": "p2",
+            "kickoff": "2026-03-10T15:00:00+08:00",
+            "status": "finished",
+            "homeScore": 0,
+            "awayScore": 0,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": "2026-03-10T15:40:00.000Z",
+            "autoGroup": true
+          },
+          {
+            "id": "f-003",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 1,
+            "seq": 3,
+            "homeTeamId": "t-b1",
+            "awayTeamId": "t-b2",
+            "pitchId": "p1",
+            "kickoff": "2026-03-10T16:00:00+08:00",
+            "status": "finished",
+            "homeScore": 3,
+            "awayScore": 2,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [
+              {
+                "side": "home",
+                "no": "11",
+                "player": "孙小雨",
+                "min": 8,
+                "og": false
+              },
+              {
+                "side": "home",
+                "no": "11",
+                "player": "孙小雨",
+                "min": 22,
+                "og": false
+              },
+              {
+                "side": "away",
+                "no": "7",
+                "player": "周小舟",
+                "min": 15,
+                "og": false
+              },
+              {
+                "side": "away",
+                "no": "7",
+                "player": "周小舟",
+                "min": 28,
+                "og": false
+              },
+              {
+                "side": "home",
+                "no": "6",
+                "player": "吴小风",
+                "min": 31,
+                "og": false
+              }
+            ],
+            "cards": [],
+            "note": "",
+            "updatedAt": "2026-03-10T15:40:00.000Z",
+            "autoGroup": true
+          },
+          {
+            "id": "f-004",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 1,
+            "seq": 4,
+            "homeTeamId": "t-b3",
+            "awayTeamId": "t-b4",
+            "pitchId": "p2",
+            "kickoff": "2026-03-10T16:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-005",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 2,
+            "seq": 5,
+            "homeTeamId": "t-a1",
+            "awayTeamId": "t-a3",
+            "pitchId": "p1",
+            "kickoff": "2026-03-12T15:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-006",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 2,
+            "seq": 6,
+            "homeTeamId": "t-a2",
+            "awayTeamId": "t-a4",
+            "pitchId": "p2",
+            "kickoff": "2026-03-12T15:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-007",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 2,
+            "seq": 7,
+            "homeTeamId": "t-b1",
+            "awayTeamId": "t-b3",
+            "pitchId": "p1",
+            "kickoff": "2026-03-12T16:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-008",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 2,
+            "seq": 8,
+            "homeTeamId": "t-b2",
+            "awayTeamId": "t-b4",
+            "pitchId": "p2",
+            "kickoff": "2026-03-12T16:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-009",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 3,
+            "seq": 9,
+            "homeTeamId": "t-a1",
+            "awayTeamId": "t-a4",
+            "pitchId": "p1",
+            "kickoff": "2026-03-14T15:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-010",
+            "groupId": "g-a",
+            "subGroupId": "A",
+            "stage": "group",
+            "round": 3,
+            "seq": 10,
+            "homeTeamId": "t-a2",
+            "awayTeamId": "t-a3",
+            "pitchId": "p2",
+            "kickoff": "2026-03-14T15:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-011",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 3,
+            "seq": 11,
+            "homeTeamId": "t-b1",
+            "awayTeamId": "t-b4",
+            "pitchId": "p1",
+            "kickoff": "2026-03-14T16:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          },
+          {
+            "id": "f-012",
+            "groupId": "g-b",
+            "subGroupId": "B",
+            "stage": "group",
+            "round": 3,
+            "seq": 12,
+            "homeTeamId": "t-b2",
+            "awayTeamId": "t-b3",
+            "pitchId": "p2",
+            "kickoff": "2026-03-14T16:00:00+08:00",
+            "status": "scheduled",
+            "homeScore": null,
+            "awayScore": null,
+            "extraHome": null,
+            "extraAway": null,
+            "penHome": null,
+            "penAway": null,
+            "abandoned": null,
+            "goals": [],
+            "cards": [],
+            "note": "",
+            "updatedAt": null,
+            "autoGroup": true
+          }
+        ],
+        "publishedAt": "2026-12-18T09:53:28.284Z"
+      },
+      "publishedAt": "2026-03-10T08:00:00.000Z",
+      "dirty": false,
+      "audit": [
+        {
+          "at": "2026-12-18T09:53:28.284Z",
+          "action": "publish",
+          "target": "示例杯 · 三年级班级联赛",
+          "before": "-",
+          "after": "发布到观众端"
+        },
+        {
+          "at": "2026-03-10T08:00:00.000Z",
+          "action": "publish",
+          "target": "-",
+          "detail": "示例赛事初始化"
+        }
+      ]
+    }
+  ],
+  "version": 2
+}

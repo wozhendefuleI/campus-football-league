@@ -33,12 +33,16 @@
 git clone https://github.com/wozhendefuleI/campus-football-league.git
 cd campus-football-league/server
 
-# 指定初始管理员密码（不设则启动时随机生成并打印在控制台）
-export LEAGUE_INIT_PASSWORD=league-admin-1     # Windows: set LEAGUE_INIT_PASSWORD=league-admin-1
+# 载入合成示例赛事（示例杯·三年级联赛，12 场含完赛/进球/红黄牌——全部为虚构内容）
+cp league.sample.json league.json
 
 node dev-server.js
-# ✅ http://127.0.0.1:8771
+# ✅ http://127.0.0.1:8771  免密演示模式，直接打开工作台
 ```
+
+> **密码说明**：默认 `LEAGUE_OPEN=1` 免密演示。要启用密码认证：删掉 `dev-server.js` 里的
+> `process.env.LEAGUE_OPEN` 那一行，再设 `LEAGUE_INIT_PASSWORD=你的密码` 启动（或首启后用
+> `node league/reset-password.js 新密码` 重置）。
 
 | 页面 | 地址 |
 |---|---|

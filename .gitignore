@@ -4,6 +4,8 @@ server/league/league.config.json
 server/league/backups/
 server/league/access/
 server/league/prod_event.json
+# 例外：合成示例数据允许入库（纯假名，供 clone 者开箱体验）
+!server/league/league.sample.json
 
 # 日志与临时产物
 *.log
