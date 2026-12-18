@@ -30,7 +30,7 @@
 要求：Node ≥ 18（纯内置模块，**零 npm 依赖**）。
 
 ```bash
-git clone https://github.com/YOUR_NAME/campus-football-league.git
+git clone https://github.com/wozhendefuleI/campus-football-league.git
 cd campus-football-league/server
 
 # 指定初始管理员密码（不设则启动时随机生成并打印在控制台）

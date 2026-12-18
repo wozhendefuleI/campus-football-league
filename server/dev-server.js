@@ -1,8 +1,10 @@
 'use strict';
-/* 本地开发服务：8771 端口。前端静态文件来自 ../proto，API 走 /league/api */
+/* 本地开发服务：8771 端口。前端静态文件来自 web/，API 走 /league/api。
+   默认 LEAGUE_OPEN=1（免密演示模式）；要启用密码认证，删掉下面的环境变量即可。 */
 var http = require('http');
 var fs = require('fs');
 var path = require('path');
+process.env.LEAGUE_OPEN = process.env.LEAGUE_OPEN || '1';
 var handler = require('./league/router');
 var accesslog = require('./league/accesslog');
 

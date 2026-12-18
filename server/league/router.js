@@ -134,7 +134,9 @@ function main(req, res) {
   var cookies = auth.parseCookies(req.headers.cookie);
   /* 只信 socket 地址：X-Forwarded-For 可伪造，会绕过限速 */
   var ip = (req.socket && req.socket.remoteAddress || req.connection && req.connection.remoteAddress || 'unknown').toString();
-  var isAdmin = auth.checkToken(cookies.lt);
+  /* 免密模式：设置环境变量 LEAGUE_OPEN=1 时跳过登录（本地演示/内网部署用）。
+     生产环境请勿设置该变量——不设时走常规密码认证。 */
+  var isAdmin = process.env.LEAGUE_OPEN === '1' ? true : auth.checkToken(cookies.lt);
 
   var parts = pathname.split('/').filter(Boolean);
   var seg = parts.slice(1);
