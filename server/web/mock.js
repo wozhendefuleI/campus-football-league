@@ -36,7 +36,7 @@
       id: (opts && opts.id) || uid('e'), name: name, status: status,
       startDate: '2026-12-01', endDate: '2026-12-03',
       venue: '学校操场', note: '',
-      accessCode: opts.accessCode === undefined ? '2026' : opts.accessCode,
+      accessCode: opts.accessCode === undefined ? '' : opts.accessCode,
       config: {
         points: { win: 3, draw: 1, loss: 0 },
         tieBreakers: ['headToHead', 'goalDiff', 'goalsFor', 'fewerAgainst', 'wins'],

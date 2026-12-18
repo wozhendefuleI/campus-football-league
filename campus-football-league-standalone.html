@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>校园足球赛 · 赛事中心</title>
+<style>
+/* 足球赛事站 · 科技体育风 主题（原型） */
+:root{
+  --bg:#070b16;
+  --bg2:#0b1224;
+  --panel:rgba(18,26,45,.78);
+  --line:rgba(34,211,238,.18);
+  --line2:rgba(255,255,255,.07);
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --amber:#f59e0b;
+  --red:#ef4444;
+  --green:#22c55e;
+  --txt:#e6edf7;
+  --dim:#8b9bb8;
+  --dim2:#5b6b88;
+  --r:14px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Cascadia Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--txt);
+  font-size:15px;line-height:1.55;min-height:100vh;
+  background-image:
+    radial-gradient(900px 420px at 50% -160px, rgba(34,211,238,.16), transparent 70%),
+    linear-gradient(180deg,#070b16 0%,#070b16 60%,#080d1c 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(70% 60% at 50% 0%,#000 30%,transparent 100%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 14px 90px}
+.notice-bar{position:relative;z-index:1;max-width:1180px;margin:10px auto 0;padding:9px 14px;border:1px solid var(--line);
+  border-left:3px solid var(--cyan);border-radius:8px;background:rgba(34,211,238,.08);color:var(--txt);font-size:13.5px;line-height:1.5}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(7,11,22,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand h1{
+  font-size:17px;margin:0;font-weight:700;letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding-left:10px;position:relative;
+}
+.brand h1::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.brand .sub{font-size:11.5px;color:var(--dim);padding-left:10px;margin-top:1px}
+.topbar .acts{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+/* ---------- 组件 ---------- */
+.btn{
+  border:1px solid var(--line);background:rgba(34,211,238,.07);color:var(--txt);
+  padding:8px 13px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:.18s;
+  white-space:nowrap;
+}
+.btn:hover{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.45)}
+.btn.primary{background:linear-gradient(135deg,rgba(34,211,238,.92),rgba(59,130,246,.92));color:#04121a;border-color:transparent;font-weight:700}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.1);color:#fca5a5}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:7px 15px;border-radius:999px;font-size:13.5px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--dim);transition:.18s;
+}
+.chip.on{
+  color:#04121a;font-weight:700;border-color:transparent;
+  background:linear-gradient(135deg,var(--cyan),#38bdf8);box-shadow:0 0 18px rgba(34,211,238,.35);
+}
+
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(10px);padding:14px;margin-top:14px;
+}
+.panel-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.panel-h h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.02em}
+.panel-h .sp{flex:1}
+.hint{font-size:12px;color:var(--dim2)}
+
+/* ---------- 积分榜 ---------- */
+.tbl-wrap{overflow-x:auto;margin:0 -4px}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:520px}
+table.tbl th{
+  font-weight:600;color:var(--dim);font-size:11.5px;text-align:center;
+  padding:7px 6px;border-bottom:1px solid var(--line2);letter-spacing:.04em;white-space:nowrap;
+}
+table.tbl td{padding:9px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.045)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl .team-cell{text-align:left;padding-left:8px;min-width:130px}
+table.tbl td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+table.tbl .pt{font-family:var(--mono);font-weight:800;font-size:15px;color:var(--cyan)}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-family:var(--mono);font-size:12.5px;font-weight:700;background:rgba(255,255,255,.05);color:var(--dim)}
+tr.top1 .rank{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2601;box-shadow:0 0 14px rgba(245,158,11,.45)}
+tr.top2 .rank{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1f2937}
+tr.top3 .rank{background:linear-gradient(135deg,#fdba74,#c2410c);color:#2b1203}
+tr.top1 td:first-child{box-shadow:inset 3px 0 0 #f59e0b}
+tr.top2 td:first-child{box-shadow:inset 3px 0 0 #9ca3af}
+tr.top3 td:first-child{box-shadow:inset 3px 0 0 #c2410c}
+tr.top1{background:linear-gradient(90deg,rgba(245,158,11,.10),transparent 70%)}
+.tname{font-weight:600}
+.tshort{font-size:11px;color:var(--dim2);margin-left:6px}
+.warn-dot{color:var(--amber);font-size:11px;margin-left:4px}
+
+/* 胜方高亮 */
+.match .score .w-d{color:#fbbf24;text-shadow:0 0 16px rgba(251,191,36,.55)}
+.match .score .l-d{color:#5b6b88}
+.match .side.win .tn{color:#fde68a;font-weight:700}
+.match .side.lose .tn{opacity:.55}
+.w-flag{font-size:9.5px;background:rgba(251,191,36,.18);color:#fbbf24;border:1px solid rgba(251,191,36,.45);border-radius:5px;padding:0 4px;vertical-align:middle}
+.win-num{color:#fbbf24;text-shadow:0 0 22px rgba(251,191,36,.45)}
+.sno{color:var(--cyan);font-family:var(--mono);font-size:12.5px}
+
+/* 球队卡片 */
+.team-card{border:1px solid var(--line2);border-radius:12px;padding:11px 12px;margin-bottom:9px;background:rgba(255,255,255,.022)}
+.tc-head{display:flex;align-items:center;gap:7px;font-size:14px}
+.tc-head .sp{flex:1}
+.tc-row{display:flex;gap:8px;font-size:12.5px;margin-top:6px;color:var(--txt)}
+.tc-row .k{color:var(--dim2);flex:0 0 34px}
+.tc-players{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pchip{font-size:12px;padding:2px 8px;border-radius:7px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18)}
+.pchip b{color:var(--cyan);font-family:var(--mono)}
+
+/* 手机窄屏：积分/净胜球必须留在屏内，进失球列收起 */
+@media(max-width:540px){
+  .topbar .acts .btn{padding:6px 9px;font-size:12.5px}
+  .brand h1{font-size:15.5px}
+  table.tbl{min-width:0}
+  table.tbl .opt{display:none}
+  table.tbl th{padding:7px 3px;font-size:11px}
+  table.tbl td{padding:9px 3px}
+  table.tbl .team-cell{min-width:96px;padding-left:6px}
+  table.tbl .pt{font-size:14px}
+  .rank{width:22px;height:22px;font-size:11.5px}
+}
+
+/* ---------- 比赛卡片 ---------- */
+.match{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.022);margin-bottom:9px;position:relative;
+}
+.match.live{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.07);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.28)}50%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+.match .side{display:flex;flex-direction:column;gap:2px;min-width:0}
+.match .side.away{align-items:flex-end;text-align:right}
+.match .tn{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.match .score{
+  font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:1px;
+  font-variant-numeric:tabular-nums;color:var(--txt);min-width:74px;text-align:center;
+}
+.match .score .vs{color:var(--dim2);font-size:15px;font-weight:600}
+.match .meta{
+  grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--dim2);
+  border-top:1px dashed rgba(255,255,255,.06);padding-top:7px;margin-top:2px;
+}
+.field-tag{font-weight:700;padding:1.5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.03em}
+.field-tag.f1{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+.field-tag.f2{background:rgba(251,146,60,.16);color:#fdba74;border:1px solid rgba(251,146,60,.4)}
+.field-tag.fx{background:rgba(139,155,184,.14);color:var(--dim);border:1px solid var(--line2)}
+.badge{font-size:10.5px;padding:1.5px 7px;border-radius:6px;font-weight:700;letter-spacing:.04em}
+.badge.live{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.badge.done{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.badge.wait{background:rgba(139,155,184,.14);color:var(--dim);border:1px solid var(--line2)}
+.badge.cancel{background:rgba(239,68,68,.13);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.badge.ab{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+
+/* ---------- 赛事卡片 ---------- */
+.ev-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.ev-grid{grid-template-columns:1fr 1fr}}
+.ev-card{
+  border:1px solid var(--line);border-radius:var(--r);padding:15px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(34,211,238,.07),rgba(59,130,246,.03));
+  transition:.2s;position:relative;overflow:hidden;
+}
+.ev-card:hover{border-color:rgba(34,211,238,.5);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.ev-card h3{margin:0 0 6px;font-size:16px}
+.ev-card .m{font-size:12.5px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.ev-card .st{position:absolute;top:13px;right:13px}
+
+/* ---------- 弹窗 ---------- */
+.mask{position:fixed;inset:0;background:rgba(3,6,14,.78);backdrop-filter:blur(6px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.mask.on{display:flex}
+.dialog{
+  width:100%;max-width:420px;background:#0c1426;border:1px solid var(--line);
+  border-radius:16px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.6)
+}
+.dialog h3{margin:0 0 6px;font-size:17px}
+.dialog p{margin:0 0 14px;font-size:12.5px;color:var(--dim)}
+.dialog.wide{max-width:760px;max-height:88vh;overflow:auto}
+
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+  width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line2);
+  border-radius:10px;padding:9px 11px;color:var(--txt);font-size:14px;font-family:inherit;outline:none;transition:.16s;
+}
+input[type=checkbox],input[type=radio]{accent-color:var(--cyan);width:auto}
+input:focus,select:focus,textarea:focus{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.06)}
+select option{background:#0c1426;color:var(--txt)}
+label.fld{display:block;margin-bottom:12px}
+label.fld span{display:block;font-size:12px;color:var(--dim);margin-bottom:5px}
+
+/* ---------- 分组/卡 ---------- */
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.sg{border:1px solid var(--line2);border-radius:12px;padding:11px;background:rgba(255,255,255,.02)}
+.sg h4{margin:0 0 8px;font-size:13px;color:var(--cyan);letter-spacing:.05em}
+.sg .tm{font-size:13px;padding:3px 0;color:var(--txt);display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:3px;flex:0 0 auto}
+
+/* ---------- 底部 ---------- */
+.foot{text-align:center;color:var(--dim2);font-size:11.5px;padding:26px 0 8px;line-height:1.9}
+.foot .upd{font-family:var(--mono);font-size:11px;color:var(--dim2)}
+
+/* ---------- 截图模式 ---------- */
+#exitShot{display:none}
+  body.shot #exitShot{display:block;position:fixed;right:12px;bottom:16px;z-index:99;
+    background:rgba(10,18,30,.92);border:1px solid rgba(34,211,238,.45);color:var(--cyan);
+    border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  body.shot .no-shot{display:none!important}
+  @media print{
+    body{background:#fff!important;color:#111!important}
+    .acts,.tabs,.chips,.foot,.shot-mark,#toast,#autoHint,.no-print{display:none!important}
+    .panel,.card,.grid,.mcard,.tr{background:#fff!important;border-color:#999!important;box-shadow:none!important}
+    *{color:#111!important;text-shadow:none!important}
+    .score,.pt,.stat b,.mcard .sc{color:#0a7a8a!important}
+  }
+body.shot{background:#04070f}
+body.shot .panel{background:#070d1a;border-color:rgba(34,211,238,.1)}
+body.shot .foot .upd{display:block}
+.shot-mark{display:none}
+body.shot .shot-mark{display:block;text-align:center;font-size:11px;color:var(--dim2);margin-top:10px;letter-spacing:.1em}
+
+/* ---------- 管理端 ---------- */
+.admin-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none}
+.admin-nav::-webkit-scrollbar{display:none}
+.admin-nav a{
+  flex:0 0 auto;padding:7px 13px;border-radius:9px;font-size:13px;color:var(--dim);
+  border:1px solid transparent;background:rgba(255,255,255,.03);
+}
+.admin-nav a.on{color:#04121a;background:linear-gradient(135deg,var(--cyan),#38bdf8);font-weight:700}
+.steps{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.step{flex:1;min-width:64px;text-align:center;font-size:11px;color:var(--dim2);padding:6px 4px;border-radius:8px;border:1px solid var(--line2)}
+.step.on{color:var(--cyan);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+.step.done{color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
+.quick-row{
+  display:grid;grid-template-columns:1fr 62px 14px 62px 1fr;gap:6px;align-items:center;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.quick-row input{padding:7px 4px;text-align:center;font-family:var(--mono);font-size:17px;font-weight:700}
+.quick-row .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick-row .t.r{text-align:right}
+.quick-row .m{grid-column:1/-1;font-size:11px;color:var(--dim2);display:flex;gap:8px;padding-top:2px;flex-wrap:wrap;align-items:center}
+.quick-row .row-x{grid-column:1/-1;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.quick-row .row-x input[type=number]{width:52px;padding:4px 4px;font-size:13px;text-align:center;flex:0 0 auto}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#0e1a30;border:1px solid rgba(34,211,238,.45);color:var(--txt);
+  padding:10px 18px;border-radius:11px;font-size:13.5px;z-index:120;opacity:0;
+  transition:.25s;pointer-events:none;box-shadow:0 10px 36px rgba(0,0,0,.5);max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(34,211,238,.13);color:var(--cyan);border:1px solid rgba(34,211,238,.25)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.tabs button{
+  background:none;border:none;color:var(--dim);padding:9px 14px;font-size:14px;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tabs button.on{color:var(--cyan);border-bottom-color:var(--cyan);font-weight:700}
+.empty{text-align:center;color:var(--dim2);font-size:13px;padding:26px 0}
+.round-h{
+  margin:16px 0 8px;font-size:13px;color:var(--cyan);letter-spacing:.06em;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.round-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,.35),transparent)}
+.match[data-fid]{cursor:pointer;transition:border-color .16s,transform .16s}
+.match[data-fid]:hover{border-color:rgba(34,211,238,.5)}
+.ev-title-bar{
+  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);
+  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);
+  border-radius:10px;padding:8px 12px;margin-top:12px;
+}
+.ev-title-bar b{color:var(--txt);font-size:14px}
+.row-x{margin-top:6px;display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--dim2);flex-wrap:wrap}
+.row-x input{width:46px;padding:3px 4px;font-size:12px;text-align:center}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.kv .k{color:var(--dim)}
+
+/* 抽签落位与出线标记 */
+.slot-tag{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;
+  padding:1px 5px;border-radius:5px;background:rgba(34,211,238,.14);
+  color:var(--cyan);border:1px solid rgba(34,211,238,.3);letter-spacing:.04em;
+}
+.adv-tag{
+  display:inline-block;font-size:10px;padding:0 5px;border-radius:5px;margin-left:5px;
+  background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3);
+}
+tr.qualified:not(.top1):not(.top2):not(.top3) td:first-child{box-shadow:inset 3px 0 0 #22c55e}
+tr.qualified{background:linear-gradient(90deg,rgba(34,197,94,.07),transparent 60%)}
+
+
+/* 自动保存状态灯 */
+.save-state{
+  font-size:11px;padding:1px 7px;border-radius:6px;margin-left:6px;
+  background:rgba(139,155,184,.14);color:var(--dim);border:1px solid var(--line2);
+}
+.save-state.ok{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.3)}
+.save-state.saving{background:rgba(245,158,11,.14);color:#fbbf24;border-color:rgba(245,158,11,.35)}
+.save-state.err{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.4)}
+
+/* 速录台：时间与场地 */
+.quick-row .row-sched{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.quick-row .row-sched input,.quick-row .row-sched select{
+  width:auto;flex:0 0 auto;padding:4px 6px;font-size:12px;
+}
+.quick-row .row-sched input[type=datetime-local]{min-width:172px}
+
+/* 比分下方：加时/点球 */
+.score-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-sub{display:flex;gap:8px;font-size:11px;font-weight:600;color:var(--amber,#f5b942);
+  font-family:var(--sans,Arial);margin-top:3px;letter-spacing:.02em;white-space:nowrap}
+.match .score-sub span{background:rgba(245,185,66,.12);border-radius:6px;padding:1px 6px}
+/* 分块折叠 */
+.sec{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;
+  background:rgba(34,211,238,.05);font-weight:700;font-size:13.5px}
+.sec-h .sec-t{flex:1}
+.sec-h .sec-arrow{transition:transform .18s;color:var(--dim2)}
+.sec.open .sec-h .sec-arrow{transform:rotate(180deg)}
+.sec-b{display:none;padding:8px 10px 10px}
+.sec.open .sec-b{display:block}
+  /* 决赛领奖台 */
+  .podium{border-color:rgba(251,191,36,.4);box-shadow:0 8px 32px rgba(251,191,36,.12)}
+  .pod-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line);font-size:15.5px}
+  .pod-row:last-child{border-bottom:0}
+  .pod-emoji{font-size:24px;flex:0 0 30px;text-align:center}
+  .pod-name{flex:1;font-weight:800;display:flex;align-items:center;gap:9px}
+  .pod-label{color:var(--amber);font-size:13px;font-weight:800;letter-spacing:2px}
+  /* 积分榜折叠 */
+  details.fold{margin-bottom:14px}
+  details.fold summary{cursor:pointer;list-style:none;padding:11px 14px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:13px;user-select:none}
+  details.fold summary::-webkit-details-marker{display:none}
+  details.fold summary::after{content:' ▸';color:var(--cyan)}
+  details.fold[open] summary{margin-bottom:10px;border-radius:10px 10px 0 0}
+  details.fold[open] summary::after{content:' ▾'}
+
+</style>
+</head>
+<body>
+
+
+<!-- 离线演示版标识（单文件版特有） -->
+<div id="sbBanner" style="position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(34,211,238,.12);
+     border-bottom:1px solid rgba(34,211,238,.35);color:#7dd3fc;font-size:12px;padding:5px 14px;
+     display:flex;align-items:center;gap:10px">
+  <b>📦 单机演示版</b>
+  <span style="color:#8b9bb4">数据为合成示例，全部功能可离线体验 · 源码:
+    <a href="https://github.com/wozhendefuleI/campus-football-league" target="_blank"
+       style="color:#22d3ee;text-decoration:underline">github.com/wozhendefuleI/campus-football-league</a></span>
+  <span style="flex:1"></span>
+  <button onclick="document.getElementById('sbBanner').style.display='none'"
+          style="background:none;border:1px solid rgba(125,211,252,.4);color:#7dd3fc;border-radius:6px;
+                 padding:1px 8px;cursor:pointer;font-size:11px">收起</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="btn sm ghost no-shot" id="btnBack" style="display:none;padding:6px 10px">← 返回</button>
+    <div class="brand">
+      <h1 id="evName">赛事中心</h1>
+      <div class="sub" id="evMeta">加载中…</div>
+    </div>
+    <div class="acts no-shot">
+      <button class="btn sm ghost" id="btnRules" title="赛事规则">规则</button>
+      <button class="btn sm ghost" id="btnCal" title="把赛程加入手机日历">日历</button>
+    <button class="btn sm ghost" id="btnPrint" title="打印当前视图">打印</button>
+    <button class="btn sm ghost" id="btnShot" title="隐藏按钮只留数据，方便截图">截图</button>
+      <button class="btn sm ghost" id="btnRefresh">刷新</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-bar" id="noticeBar" style="display:none"></div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="foot">
+  <div id="footText">校园足球赛组委会</div>
+  <div class="upd">数据更新：<span id="updTime">—</span> · 每 30 秒自动刷新</div>
+  <div class="shot-mark" id="shotMark">— 校园足球赛 · 赛况速递 —</div>
+</footer>
+
+<!-- 口令 -->
+<div class="mask" id="gateMask">
+  <div class="dialog">
+    <h3>请输入访问口令</h3>
+    <p>该赛事设置了访问口令，请向赛事组织者索取。</p>
+    <form id="gateForm">
+      <input type="text" id="gateInput" placeholder="访问口令" autocomplete="off" style="margin-bottom:12px">
+      <div style="display:flex;gap:8px">
+        <button class="btn primary" type="submit" style="flex:1">进入</button>
+        <button class="btn ghost" type="button" id="gateBack">返回</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 比赛详情 -->
+<div class="mask" id="matchMask">
+  <div class="dialog" id="matchBody"></div>
+</div>
+
+<!-- 规则 -->
+<div class="mask" id="rulesMask">
+  <div class="dialog" id="rulesBody"></div>
+</div>
+
+<button id="exitShot" title="退出截图模式">✕ 退出截图</button>
+<span id="autoHint" style="position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:11.5px;color:var(--cyan);opacity:0;transition:opacity .4s;pointer-events:none">已自动更新</span>
+    <div class="toast" id="toast"></div>
+
+<script>
+/* 前端 API 适配层：所有与后端交互都走这里 */
+(function (global) {
+  var BASE = '/league/api';
+
+  function req(method, path, body) {
+    return fetch(BASE + path, {
+      method: method,
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      credentials: 'same-origin',
+      body: body ? JSON.stringify(body) : null
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        j.__status = r.status;
+        return j;
+      });
+    }, function () {
+      return { ok: false, __offline: true };
+    });
+  }
+
+  function getEvent(id) {
+    return req('GET', '/events/' + encodeURIComponent(id)).then(function (j) {
+      if (j.ok) return j.data;
+      return null;
+    });
+  }
+
+  function adminEvent(id) {
+    return req('GET', '/admin/events/' + encodeURIComponent(id)).then(function (j) {
+      return j.ok ? j.event : null;
+    });
+  }
+
+  var API = {
+    /* 公开 */
+    list: function () { return req('GET', '/events'); },
+    getEvent: getEvent,
+    access: function (eventId, code) { return req('POST', '/access', { eventId: eventId, code: code }); },
+    board: function (eventId, groupId) {
+      return req('GET', '/draw/board?event=' + encodeURIComponent(eventId) + '&group=' + encodeURIComponent(groupId || ''));
+    },
+    claim: function (payload) { return req('POST', '/draw/claim', payload); },
+    koPreview: function (eventId, groupId, advance) { return req('GET', '/admin/ko/preview?event=' + encodeURIComponent(eventId) + '&group=' + encodeURIComponent(groupId) + '&advance=' + (advance || 0)); },
+    standings: function (eventId) { return req('GET', '/admin/standings?event=' + encodeURIComponent(eventId)); },
+    koBoard: function (eventId, groupId) { return req('GET', '/draw/ko/board?event=' + encodeURIComponent(eventId) + '&group=' + encodeURIComponent(groupId || '')); },
+    koClaim: function (payload) { return req('POST', '/draw/ko/claim', payload); },
+
+    /* 管理 */
+    login: function (password) { return req('POST', '/login', { password: password }); },
+    logout: function () { return req('POST', '/logout'); },
+    adminList: function () { return req('GET', '/admin/events'); },
+    adminEvent: adminEvent,
+    createEvent: function (payload) { return req('POST', '/admin/events', payload); },
+    saveEvent: function (ev) {
+      return req('PUT', '/admin/events/' + encodeURIComponent(ev.id), {
+        rev: ev.rev, name: ev.name, startDate: ev.startDate, endDate: ev.endDate,
+        venue: ev.venue, status: ev.status, accessCode: ev.accessCode,
+        config: ev.config, pitches: ev.pitches, groups: ev.groups, fixtures: ev.fixtures,
+        publish: !!ev.publishedAt
+      });
+    },
+    deleteEvent: function (id) { return req('DELETE', '/admin/events/' + encodeURIComponent(id)); },
+    updateGroup: function (eventId, gid, patch) {
+      return req('PUT', '/admin/groups/' + encodeURIComponent(gid), Object.assign({ eventId: eventId }, patch));
+    },
+    koConfig: function (eventId, cfg) {
+      return req('PUT', '/admin/ko/config', Object.assign({ eventId: eventId }, cfg));
+    },
+    koApply: function (eventId, rule) {
+      return req('POST', '/admin/ko/apply', { eventId: eventId, rule: rule });
+    },    publish: function (id) { return req('POST', '/admin/events/' + encodeURIComponent(id) + '/publish', {}); },
+    updateGroup: function (eventId, gid, patch) {
+      return req('PUT', '/admin/groups/' + encodeURIComponent(gid), Object.assign({ eventId: eventId }, patch));
+    },
+    koConfig: function (eventId, cfg) {
+      return req('PUT', '/admin/ko/config', Object.assign({ eventId: eventId }, cfg));
+    },
+    koApply: function (eventId, rule) {
+      return req('POST', '/admin/ko/apply', { eventId: eventId, rule: rule });
+    },    publish: function (id) { return req('POST', '/admin/events/' + encodeURIComponent(id) + '/publish', {}); },
+    importTeams: function (eventId, rows) { return req('POST', '/admin/import', { eventId: eventId, rows: rows }); },
+    scheduleAuto: function (eventId, cfg) { return req('POST', '/admin/schedule/auto', Object.assign({ eventId: eventId }, cfg || {})); },
+    conflicts: function (eventId) { return req('GET', '/admin/schedule/conflicts?event=' + encodeURIComponent(eventId)); },
+    koAuto: function (eventId, advance, mode, avoid, groupId) { return req('POST', '/admin/ko/auto', { eventId: eventId, advance: advance || 0, mode: mode || 'rank', avoidSameGroup: avoid, groupId: groupId || '' }); },
+    swissStart: function (eventId, groupId, rounds) { return req('POST', '/admin/swiss/start', { eventId: eventId, groupId: groupId, rounds: rounds || 0 }); },
+    swissNext: function (eventId, groupId) { return req('POST', '/admin/swiss/next', { eventId: eventId, groupId: groupId }); },
+    draw: function (eventId, slots) { return req('POST', '/admin/draw', { eventId: eventId, slots: slots }); },
+    lockDraw: function (eventId, groupId) { return req('POST', '/admin/draw/lock', { eventId: eventId, groupId: groupId }); },
+    fillDraw: function (eventId, groupId) { return req('POST', '/admin/draw/fill', { eventId: eventId, groupId: groupId }); },
+    exportUrl: function (eventId) { return BASE + '/admin/fixtures/export?event=' + encodeURIComponent(eventId); },
+    importFixtures: function (eventId, rows) { return req('POST', '/admin/fixtures/import', { eventId: eventId, rows: rows }); },
+    generateGroup: function (eventId, groupId) {
+      return req('POST', '/admin/fixtures/generate', { eventId: eventId, groupId: groupId || '' });
+    },    fixtures: function (payload) { return req('POST', '/admin/fixtures', payload); },
+    score: function (eventId, fid, payload) {
+      return req('PATCH', '/admin/fixtures/' + encodeURIComponent(fid) + '/score',
+        Object.assign({ eventId: eventId }, payload));
+    },
+    backups: function () { return req('GET', '/admin/backups'); },
+    restore: function (name) { return req('POST', '/admin/restore', { name: name }); },
+
+    /* 工具 */
+    offline: function () { return false; }
+  };
+
+  global.API = API;
+})(window);
+
+
+
+
+
+
+</script>
+<script>
+/* 兼容层：线上不加载 mock.js（那是原型假数据），但页面里用到几个纯计算函数，
+   这里提供同名实现，避免 "MOCK is not defined" 把页面弄崩。 */
+(function (global) {
+  if (global.MOCK) return;   // 原型环境已有，跳过
+
+  function teamName(ev, tid) {
+    var groups = (ev && ev.groups) || [];
+    for (var i = 0; i < groups.length; i++) {
+      var ts = groups[i].teams || [];
+      for (var j = 0; j < ts.length; j++) {
+        if (ts[j].id === tid) return ts[j];
+      }
+    }
+    return { name: '?', short: '?', color: '#555', slot: null };
+  }
+
+  function effectiveScore(f, cfg) {
+    cfg = cfg || {};
+    var hs = f.homeScore == null ? 0 : f.homeScore;
+    var as = f.awayScore == null ? 0 : f.awayScore;
+    if (cfg.extraTime && cfg.extraTime.countInStandings) {
+      if (f.extraHome != null) hs += f.extraHome;
+      if (f.extraAway != null) as += f.extraAway;
+    }
+    if (f.abandoned === 'home') { hs = 0; as = (cfg.abandonScore && cfg.abandonScore.winner) || 3; }
+    if (f.abandoned === 'away') { as = 0; hs = (cfg.abandonScore && cfg.abandonScore.winner) || 3; }
+    return { hs: hs, as: as };
+  }
+
+  global.MOCK = {
+    events: [],
+    teamName: teamName,
+    effectiveScore: effectiveScore,
+    applyDraft: function (ev) { return ev; },
+    standings: function () { return []; }
+  };
+})(window);
+
+</script>
+<script>
+/* 原型用假数据 + 积分榜计算（与将来 engine.js 同规则） */
+(function (global) {
+  var NAMES = {
+    'U8 组': ['雷霆小将', '蓝鲸', '小火箭', '萤火虫', '小猎豹', '星河', '跳跳虎', '糖果'],
+    'U10 组': ['猛虎', '闪电', '海燕', '黑马', '铁壁', '旋风', '阳光', '磐石'],
+    'U12 组': ['猎鹰', '战狼', '赤焰', '极光', '雄狮', '疾风', '北斗', '山海'],
+    'U14 组': ['银翼', '破晓', '烈马', '苍穹', '潮汐', '雷霆', '孤狼', '飓风'],
+    'U16 组': ['天际', '暗夜', '狂澜', '驭风', '霜刃', '星火', '逐日', '远征'],
+    'U18 组': ['龙腾', '玄武', '麒麟', '白鹿', '昆仑', '长风', '烈火', '镇岳']
+  };
+  var COLORS = ['#22d3ee', '#3b82f6', '#f59e0b', '#22c55e', '#a78bfa', '#f472b6', '#fb923c', '#38bdf8'];
+
+  var seq = 0;
+  function uid(p) { seq++; return p + '-' + ('000' + seq).slice(-3); }
+
+  function rr4(t) {
+    // 4 队单循环：3 轮 × 2 场
+    return [
+      [[0, 3], [1, 2]],
+      [[0, 2], [3, 1]],
+      [[0, 1], [2, 3]]
+    ].map(function (rd, i) {
+      return rd.map(function (m) { return { round: i + 1, h: t[m[0]], a: t[m[1]] }; });
+    }).reduce(function (a, b) { return a.concat(b); }, []);
+  }
+
+  var PN = ['张伟', '李强', '王浩', '陈星', '刘洋', '周杰', '赵磊', '孙宇', '吴迪', '郑凯',
+    '冯远', '蒋涛', '韩磊', '杨帆', '宋阳', '程浩', '罗宇', '梁晨', '谢飞', '唐斌'];
+  var MN = ['张老师', '李老师', '王老师', '陈老师', '刘老师', '赵老师', '孙老师', '周老师'];
+  var CN = ['王教练', '李教练', '陈教练', '周教练', '吴教练', '郑教练'];
+  var ALLT = {};
+
+  function buildEvent(name, status, opts) {
+    opts = opts || {};
+    var ev = {
+      id: (opts && opts.id) || uid('e'), name: name, status: status,
+      startDate: '2026-12-01', endDate: '2026-12-03',
+      venue: '学校操场', note: '',
+      accessCode: opts.accessCode === undefined ? '' : opts.accessCode,
+      config: {
+        points: { win: 3, draw: 1, loss: 0 },
+        tieBreakers: ['headToHead', 'goalDiff', 'goalsFor', 'fewerAgainst', 'wins'],
+        abandonScore: { winner: 3, loser: 0 },
+        columns: { played: 1, win: 1, draw: 1, loss: 1, gf: 1, ga: 1, gd: 1, points: 1 },
+        show: { pitch: 1, kickoff: 1, coach: 0, liveBadge: 1, roundName: 1, goals: 1, rules: 1, tieRank: 1 },
+        extraTime: { enabled: true, minutes: 10, countInStandings: false },
+        penalty: { enabled: true, countInStandings: true },
+        stages: [
+          { id: 'group', name: '小组赛', allowExtra: false, allowPen: false },
+          { id: 'qf', name: '8 强', allowExtra: true, allowPen: true },
+          { id: 'sf', name: '半决赛', allowExtra: true, allowPen: true },
+          { id: 'final', name: '决赛', allowExtra: true, allowPen: true }
+        ],
+        rulesText: '小组赛每场 30 分钟（上下半场各 15 分钟）；常规时间打平则直接 3 轮点球决胜，点球进球不计入净胜球。胜 3 分、平 1 分、负 0 分。',
+        labels: { footer: '校园足球赛组委会', roundPrefix: '第', roundSuffix: '轮' },
+        theme: 'cyan', refreshSec: 30, maxScore: 99
+      },
+      pitches: [
+        { id: 'p1', name: '1号场', order: 1 },
+        { id: 'p2', name: '2号场', order: 2 },
+        { id: 'p3', name: '操场东', order: 3 }
+      ],
+      groups: [], fixtures: [], audit: []
+    };
+    Object.keys(NAMES).forEach(function (gname, gi) {
+      var gid = 'g-' + gi;
+      var teams = NAMES[gname].map(function (n, ti) {
+        var cnt = gi === 0 ? 5 : (gi < 3 ? 3 : 0);
+        var players = [];
+        for (var k = 0; k < cnt; k++) {
+          players.push({ no: String(7 + k * 2), name: PN[(ti * 3 + k) % PN.length] });
+        }
+        var coaches = [{ name: CN[(ti + gi) % CN.length] }];
+        if (gi === 0) coaches.push({ name: CN[(ti + 2) % CN.length] });
+        var t = {
+          id: 't-' + gi + '-' + ti, name: n, short: n.slice(0, 2),
+          subGroupId: ti < 4 ? 'A' : 'B', seedRank: 0, order: ti + 1,
+          color: COLORS[ti % COLORS.length],
+          manager: MN[(ti + gi) % MN.length],
+          coaches: coaches,
+          players: players
+        };
+        ALLT[t.id] = t;
+        return t;
+      });
+      ev.groups.push({
+        id: gid, name: gname, order: gi + 1,
+        advance: 2,
+        subGroups: [{ id: 'A', name: 'A 组' }, { id: 'B', name: 'B 组' }],
+        draw: { locked: true, at: '2026-11-28T10:00:00+08:00', seed: 20261201 },
+        teams: teams
+      });
+      ['A', 'B'].forEach(function (sg) {
+        var sub = teams.filter(function (t) { return t.subGroupId === sg; });
+        rr4(sub).forEach(function (m, mi) {
+          ev.fixtures.push({
+            id: uid('m'), groupId: gid, subGroupId: sg,
+            round: m.round, seq: mi + 1,
+            homeTeamId: m.h.id, awayTeamId: m.a.id,
+            pitchId: 'p' + ((mi % 3) + 1),
+            kickoff: '2026-12-0' + (m.round + 1) + 'T' +
+              ((8 + m.round) < 10 ? '0' : '') + (8 + m.round) + ':00:00+08:00',
+            status: 'scheduled', homeScore: null, awayScore: null,
+            stage: 'group',
+            extraHome: null, extraAway: null, penHome: null, penAway: null,
+            goals: [],
+            abandoned: null, note: '', updatedAt: null
+          });
+        });
+      });
+    });
+
+    // 造几种状态：U8 全结束、U10 部分结束、U12 有进行中
+    var rnd = mulberry32(20261201);
+    var SCORERS = ['张伟', '李强', '王浩', '陈星', '刘洋', '周杰', '赵磊', '孙宇', '吴迪', '郑凯'];
+    ev.fixtures.forEach(function (f) {
+      var gi = parseInt(f.groupId.split('-')[1], 10);
+      var fill = gi === 0 ? 1 : gi === 1 ? 0.6 : gi === 2 ? 0.45 : 0;
+      if (rnd() < fill) {
+        f.status = 'finished';
+        f.homeScore = Math.floor(rnd() * 4);
+        f.awayScore = Math.floor(rnd() * 4);
+        f.updatedAt = '2026-12-01T10:20:00+08:00';
+        // 造进球记录
+        var mk = function (side, n) {
+          var tid = side === 'home' ? f.homeTeamId : f.awayTeamId;
+          var tm = ALLT[tid] || {};
+          var pl = (tm.players && tm.players.length) ? tm.players : null;
+          for (var k = 0; k < n; k++) {
+            var who = pl ? pl[Math.floor(rnd() * pl.length)]
+              : { no: '', name: SCORERS[Math.floor(rnd() * SCORERS.length)] };
+            f.goals.push({ side: side, player: who.name, no: who.no, min: 3 + Math.floor(rnd() * 27) });
+          }
+        };
+        mk('home', f.homeScore);
+        mk('away', f.awayScore);
+        f.goals.sort(function (a, b) { return a.min - b.min; });
+      }
+    });
+    // 造一场"平局→点球"的样板（U8 首场）
+    var penDemo = ev.fixtures.filter(function (f) { return f.groupId === 'g-0'; })[0];
+    if (penDemo) {
+      penDemo.status = 'finished';
+      penDemo.homeScore = 1; penDemo.awayScore = 1;
+      penDemo.goals = [
+        { side: 'home', player: '张伟', no: '9', min: 9 },
+        { side: 'away', player: '陈星', no: '8', min: 21 }
+      ];
+    }
+    // 造一场"决赛"（淘汰赛，不计入小组积分榜）
+    var g0 = ev.groups[0];
+    ev.fixtures.push({
+      id: uid('m'), groupId: g0.id, subGroupId: '', round: 4, seq: 1, stage: 'final',
+      homeTeamId: g0.teams[0].id, awayTeamId: g0.teams[4].id,
+      pitchId: 'p1', kickoff: '2026-12-03T16:00:00+08:00',
+      status: 'finished', homeScore: 2, awayScore: 2,
+      extraHome: 0, extraAway: 0, penHome: 5, penAway: 4,
+      goals: [
+        { side: 'home', player: '张伟', no: '9', min: 6 },
+        { side: 'away', player: '孙宇', no: '10', min: 14 },
+        { side: 'home', player: '李强', no: '11', min: 22 },
+        { side: 'away', player: '赵磊', no: '7', min: 28 }
+      ],
+      abandoned: null, note: '决赛 · 点球 5:4', updatedAt: null
+    });
+    var liveOne = ev.fixtures.filter(function (f) { return f.groupId === 'g-2' && f.status === 'scheduled'; })[0];
+    if (liveOne) { liveOne.status = 'live'; liveOne.homeScore = 1; liveOne.awayScore = 0; }
+    var ab = ev.fixtures.filter(function (f) { return f.groupId === 'g-0' && f.status === 'finished' && f.id !== penDemo.id; })[0];
+    if (ab) { ab.abandoned = 'away'; ab.homeScore = 0; ab.awayScore = 0; ab.note = '客队弃权'; }
+
+    if (opts.finished) {
+      ev.status = 'ongoing';
+      ev.fixtures.forEach(function (f) { if (f.status === 'scheduled') { f.status = 'finished'; f.homeScore = Math.floor(rnd() * 3); f.awayScore = Math.floor(rnd() * 3); } });
+    }
+    if (status === 'draft') { ev.status = 'draft'; }
+    return ev;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- 积分榜 ---------- */
+  function standings(ev, gid, sgid) {
+    var g = ev.groups.filter(function (x) { return x.id === gid; })[0];
+    if (!g) return [];
+    var teams = g.teams.filter(function (t) { return !sgid || t.subGroupId === sgid; });
+    var rows = teams.map(function (t) {
+      return { team: t, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0, ab: 0, rank: 0 };
+    });
+    var map = {};
+    rows.forEach(function (r) { map[r.team.id] = r; });
+
+    var fs = ev.fixtures.filter(function (f) {
+      return f.groupId === gid && (!sgid || f.subGroupId === sgid) &&
+        f.status === 'finished' && (f.stage || 'group') === 'group';
+    });
+    var P = (ev.config && ev.config.points) || { win: 3, draw: 1, loss: 0 };
+    fs.forEach(function (f) {
+      var h = map[f.homeTeamId], a = map[f.awayTeamId];
+      if (!h || !a) return;
+      var sc = effectiveScore(f, ev.config);
+      if (f.abandoned === 'home') h.ab++;
+      if (f.abandoned === 'away') a.ab++;
+      var hs = sc.hs, as = sc.as;
+      h.p++; a.p++; h.gf += hs; h.ga += as; a.gf += as; a.ga += hs;
+      // 点球决胜：比分按常规/加时算，积分按胜负算
+      var penWin = null;
+      if (ev.config.penalty && ev.config.penalty.countInStandings &&
+        f.penHome != null && f.penAway != null && f.penHome !== f.penAway) {
+        penWin = f.penHome > f.penAway ? 'home' : 'away';
+      }
+      if (penWin === 'home' || (penWin === null && hs > as)) {
+        h.w++; a.l++; h.pts += (P.win || 0); a.pts += (P.loss || 0);
+      } else if (penWin === 'away' || (penWin === null && hs < as)) {
+        a.w++; h.l++; a.pts += (P.win || 0); h.pts += (P.loss || 0);
+      } else {
+        h.d++; a.d++; h.pts += (P.draw || 0); a.pts += (P.draw || 0);
+      }
+    });
+    rows.forEach(function (r) { r.gd = r.gf - r.ga; });
+
+    // 相互战绩（mini table）：同分子集内部重算
+    function miniStats(subset) {
+      var ids = {};
+      subset.forEach(function (r) { ids[r.team.id] = 1; });
+      var m = {};
+      subset.forEach(function (r) { m[r.team.id] = { pts: 0, gd: 0, gf: 0 }; });
+      fs.forEach(function (f) {
+        if (!ids[f.homeTeamId] || !ids[f.awayTeamId]) return;
+        var sc = effectiveScore(f, ev.config);
+        var penWin = null;
+        if (ev.config.penalty && ev.config.penalty.countInStandings &&
+          f.penHome != null && f.penAway != null && f.penHome !== f.penAway) {
+          penWin = f.penHome > f.penAway ? 'home' : 'away';
+        }
+        m[f.homeTeamId].gf += sc.hs; m[f.homeTeamId].gd += sc.hs - sc.as;
+        m[f.awayTeamId].gf += sc.as; m[f.awayTeamId].gd += sc.as - sc.hs;
+        if (penWin === 'home' || (penWin === null && sc.hs > sc.as)) m[f.homeTeamId].pts += (P.win || 0);
+        else if (penWin === 'away' || (penWin === null && sc.hs < sc.as)) m[f.awayTeamId].pts += (P.win || 0);
+        else { m[f.homeTeamId].pts += (P.draw || 0); m[f.awayTeamId].pts += (P.draw || 0); }
+      });
+      return m;
+    }
+
+    var TB = (ev.config && ev.config.tieBreakers) || ['headToHead', 'goalDiff', 'goalsFor', 'fewerAgainst', 'wins'];
+    var cmp = {
+      goalDiff: function (x, y) { return y.gd - x.gd; },
+      goalsFor: function (x, y) { return y.gf - x.gf; },
+      fewerAgainst: function (x, y) { return x.ga - y.ga; },
+      wins: function (x, y) { return y.w - x.w; }
+    };
+    rows.sort(function (x, y) {
+      if (y.pts !== x.pts) return y.pts - x.pts;
+      for (var i = 0; i < TB.length; i++) {
+        var k = TB[i];
+        if (k === 'headToHead') continue; // 见下方分组处理
+        if (cmp[k]) { var d = cmp[k](x, y); if (d) return d; }
+      }
+      return x.team.order - y.team.order;
+    });
+    // headToHead：只对「同分且相邻」的组做一次小循环排序（不递归）
+    var hIdx = TB.indexOf('headToHead');
+    if (hIdx >= 0) {
+      var i0 = 0;
+      while (i0 < rows.length) {
+        var j = i0 + 1;
+        while (j < rows.length && rows[j].pts === rows[i0].pts) j++;
+        if (j - i0 > 1) {
+          var subset = rows.slice(i0, j);
+          var mm = miniStats(subset);
+          subset.sort(function (x, y) {
+            var a = mm[x.team.id], b = mm[y.team.id];
+            if (b.pts !== a.pts) return b.pts - a.pts;
+            if (b.gd !== a.gd) return b.gd - a.gd;
+            if (b.gf !== a.gf) return b.gf - a.gf;
+            // 小循环仍平 → 继续用后续 tieBreakers
+            for (var i = hIdx + 1; i < TB.length; i++) {
+              if (cmp[TB[i]]) { var d = cmp[TB[i]](x, y); if (d) return d; }
+            }
+            return x.team.order - y.team.order;
+          });
+          for (var k2 = 0; k2 < subset.length; k2++) rows[i0 + k2] = subset[k2];
+        }
+        i0 = j;
+      }
+    }
+    // 并列名次
+    var rank = 1;
+    rows.forEach(function (r, i) {
+      if (i > 0) {
+        var p = rows[i - 1];
+        if (!(r.pts === p.pts && r.gd === p.gd && r.gf === p.gf && r.w === p.w)) rank = i + 1;
+      } else rank = 1;
+      r.rank = rank;
+    });
+    return rows;
+  }
+
+  /* 有效比分：弃权按 config.abandonScore 折算；加时是否计入按 config.extraTime */
+  function effectiveScore(f, cfg) {
+    var hs = f.homeScore == null ? 0 : f.homeScore;
+    var as = f.awayScore == null ? 0 : f.awayScore;
+    if (cfg && cfg.extraTime && cfg.extraTime.countInStandings) {
+      if (f.extraHome != null) hs += f.extraHome;
+      if (f.extraAway != null) as += f.extraAway;
+    }
+    if (f.abandoned === 'home') { hs = 0; as = (cfg && cfg.abandonScore ? cfg.abandonScore.winner : 3); }
+    if (f.abandoned === 'away') { as = 0; hs = (cfg && cfg.abandonScore ? cfg.abandonScore.winner : 3); }
+    return { hs: hs, as: as };
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var M = ('0' + (d.getMonth() + 1)).slice(-2);
+    var D = ('0' + d.getDate()).slice(-2);
+    var h = ('0' + d.getHours()).slice(-2);
+    var m = ('0' + d.getMinutes()).slice(-2);
+    return M + '-' + D + ' ' + h + ':' + m;
+  }
+
+  function teamName(ev, tid) {
+    for (var i = 0; i < ev.groups.length; i++) {
+      var t = ev.groups[i].teams.filter(function (x) { return x.id === tid; })[0];
+      if (t) return t;
+    }
+    return { name: '?', short: '?', color: '#555' };
+  }
+
+  /* ============ 抽签存储（原型用 localStorage 模拟服务端） ============ */
+  var DKEY = 'leaguedraft_v1';
+  function draftAll() {
+    try { return JSON.parse(localStorage.getItem(DKEY) || '{}'); } catch (e) { return {}; }
+  }
+  function draftSave(d) { localStorage.setItem(DKEY, JSON.stringify(d)); }
+  function draftOf(evId) {
+    var all = draftAll();
+    if (!all[evId]) all[evId] = { group: {}, ko: {} };
+    return all[evId];
+  }
+  function setDraft(evId, kind, teamId, slot) {
+    var all = draftAll();
+    if (!all[evId]) all[evId] = { group: {}, ko: {} };
+    all[evId][kind][teamId] = slot;
+    draftSave(all);
+  }
+  function clearDraft(evId, kind) {
+    var all = draftAll();
+    if (all[evId]) {
+      if (kind) all[evId][kind] = {}; else delete all[evId];
+      draftSave(all);
+    }
+  }
+  /* slot 形如 A1（小组落位）或 K3（淘汰赛位次） */
+  function applyDraft(ev) {
+    var d = draftOf(ev.id);
+    ev.groups.forEach(function (g) {
+      g.teams.forEach(function (t) {
+        if (d.group[t.id]) {
+          t.slot = d.group[t.id];
+          t.subGroupId = String(d.group[t.id]).charAt(0);
+        }
+      });
+    });
+    ev.koSlots = d.ko;
+    return ev;
+  }
+  function slotOf(ev, teamId) {
+    var out = null;
+    ev.groups.forEach(function (g) {
+      g.teams.forEach(function (t) { if (t.id === teamId && t.slot) out = t.slot; });
+    });
+    return out;
+  }
+
+  global.MOCK = {
+    events: [
+      buildEvent('2026 冬季校内足球赛', 'ongoing', { id: 'e-winter' }),
+      buildEvent('2026 春季班级联赛', 'ongoing', { id: 'e-spring', finished: true }),
+      buildEvent('2027 寒假邀请赛（筹备中）', 'draft', { id: 'e-draft' })
+    ],
+    standings: standings,
+    effectiveScore: effectiveScore,
+    teamName: teamName,
+    draftOf: draftOf,
+    setDraft: setDraft,
+    clearDraft: clearDraft,
+    applyDraft: applyDraft,
+    slotOf: slotOf
+  };
+})(window);
+
+
+
+</script>
+<script>
+/* 观众端原型 v3：积分榜 / 赛程 / 射手榜 / 球队 */
+(function () {
+  var EVENTS = [];
+
+  var state = { evId: null, tab: 'table', gid: null, sgid: '', scope: 'group', schedView: 'time' };
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+
+  var $ = function (s) { return document.querySelector(s); };
+  var app = $('#app');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var tt;
+  function toast(m) {
+    var t = $('#toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+  function pad(n) { return ('0' + n).slice(-2); }
+  function getEv(id) { return EVENTS.filter(function (e) { return e.id === id; })[0]; }
+
+  function fmtDate(iso) {
+    if (!iso) return '待定';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '待定';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 周' + WD[d.getDay()];
+  }
+  function fmtClock(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  /* 节次：按学校作息 8:20/9:30/10:25/11:20/15:00/15:50/16:35 */
+  var PERIOD_CLOCK = { '08:20': 1, '09:30': 2, '10:25': 3, '11:20': 4, '15:00': 5, '15:50': 6, '16:35': 7 };
+  function periodOf(clock) { return PERIOD_CLOCK[clock] || null; }
+  function periodTxt(iso) {
+    var per = periodOf(fmtClock(iso));
+    return per ? '第' + per + '节' : '';
+  }
+  function fieldInfo(name) {
+    var n = name || '';
+    if (/新场地\s*1|场地①|1号场/.test(n)) return { t: '场地①', loc: /靠水池|水池/.test(n) ? '靠水池' : '', cls: 'f1' };
+    if (/新场地\s*2|场地②|2号场/.test(n)) return { t: '场地②', loc: /靠马路|马路/.test(n) ? '靠马路' : '', cls: 'f2' };
+    return { t: n, loc: '', cls: 'fx' };
+  }
+  function stageName(ev, f) {
+    var s = (ev.config.stages || []).filter(function (x) { return x.id === (f.stage || 'group'); })[0];
+    return s ? s.name : (f.stage || '小组赛');
+  }
+
+  /* ---------------- 路由 ---------------- */
+  function parseHash() {
+    var h = location.hash.replace(/^#\/?/, '');
+    var p = h.split('/').filter(Boolean);
+    if (!p.length) return { view: 'list' };
+    if (p[0] === 'e') {
+      state.evId = p[1];
+      var ev = getEv(state.evId);
+      if (!ev) return { view: 'list' };
+      if (!state.gid || !ev.groups.some(function (g) { return g.id === state.gid; })) {
+        state.gid = ev.groups[0].id; state.sgid = '';
+      }
+      return { view: 'event' };
+    }
+    return { view: 'list' };
+  }
+  function gateOk(ev) {
+    if (!ev.accessCode) return true;
+    return localStorage.getItem('acc_' + ev.id) === '1';
+  }
+  function render() {
+    var r = parseHash();
+    if (r.view === 'list') {
+      $('#btnBack').style.display = 'none';
+      $('#btnRules').style.display = 'none';
+      renderList(); return;
+    }
+    var ev = getEv(state.evId);
+    if (ev && ev.__locked) { showGate(ev); return; }
+    if (!gateOk(ev)) { showGate(ev); return; }
+    hideGate();
+    $('#btnBack').style.display = '';
+    $('#btnRules').style.display = ev.config.rulesText ? '' : 'none';
+    renderEvent(ev);
+  }
+
+  /* ---------------- 列表 ---------------- */
+  function renderList() {
+    $('#evName').textContent = '赛事中心';
+    $('#evMeta').textContent = '选择一届赛事查看积分榜、赛程、射手榜';
+    $('#footText').textContent = '';
+    var list = EVENTS.filter(function (e) { return e.status !== 'draft'; });
+    var html = '<div class="ev-grid">';
+    list.forEach(function (ev) {
+      var st = ev.status === 'finished' ? '<span class="badge done">已结束</span>' : '<span class="badge live">进行中</span>';
+      var n = ev.fixtures.filter(function (f) { return f.status === 'finished'; }).length;
+      html += '<div class="ev-card" data-id="' + ev.id + '"><div class="st">' + st + '</div>' +
+        '<h3>' + esc(ev.name) + '</h3>' +
+        '<div class="m"><span>' + esc(ev.startDate) + ' ~ ' + esc(ev.endDate) + '</span>' +
+        '<span>' + esc(ev.venue) + '</span><span>' + ev.groups.length + ' 个组别</span>' +
+        '<span>' + ev.fixtures.length + ' 场比赛</span><span>已完赛 ' + n + '</span></div></div>';
+    });
+    html += '</div>';
+    if (!list.length) html = '<div class="empty">暂无对外发布的赛事</div>';
+    app.innerHTML = html;
+    Array.prototype.forEach.call(app.querySelectorAll('.ev-card'), function (c) {
+      c.onclick = function () { location.hash = '#/e/' + c.dataset.id; };
+    });
+  }
+
+  /* ---------------- 赛事 ---------------- */
+  function renderEvent(ev) {
+    $('#evName').textContent = ev.name;
+    $('#evMeta').textContent = ev.startDate + ' ~ ' + ev.endDate + ' · ' + ev.venue;
+    $('#footText').textContent = ev.config.labels.footer || '';
+    var nb = document.getElementById('noticeBar');
+    if (nb) {
+      var txt = (ev.config && ev.config.notice || '').trim();
+      nb.textContent = txt ? '📢 ' + txt : '';
+      nb.style.display = txt ? '' : 'none';
+    }
+    $('#updTime').textContent = nowStr();
+    applyTheme(ev.config.theme);
+    if (ev.config.labels.watermark) $('#shotMark').textContent = ev.config.labels.watermark;
+    scheduleRefresh(ev);
+
+    if (!ev.groups.length) {
+      app.innerHTML = '<div class="panel"><div class="empty" style="padding:40px 0">该赛事还没有年龄组</div></div>';
+      return;
+    }
+    var g = ev.groups.filter(function (x) { return x.id === state.gid; })[0] || ev.groups[0];
+    var html = '<div class="chips no-shot">';
+    ev.groups.forEach(function (gg) {
+      html += '<div class="chip' + (gg.id === state.gid ? ' on' : '') + '" data-g="' + gg.id + '">' + esc(gg.name) + '</div>';
+    });
+    html += '</div>';
+
+    var hasKo = (ev.fixtures || []).some(function (f) { return f.stage === 'ko' && (!f.groupId || f.groupId === g.id); });
+    var gfxAll = (ev.fixtures || []).filter(function (f) { return f.groupId === g.id && f.stage !== 'ko'; });
+    var stageAllDone = gfxAll.length > 0 && gfxAll.every(function (f) { return f.status === 'finished'; });
+    if (state.lastGid !== state.gid) { state.userTab = false; state.lastGid = state.gid; }
+    if (!state.userTab && stageAllDone && hasKo && state.tab !== 'ko') state.tab = 'ko';
+    html += '<div class="tabs no-shot">' +
+      tabBtn('table', '积分榜') + tabBtn('sched', '小组赛') +
+      (hasKo ? tabBtn('ko', '淘汰赛') : '') +
+      tabBtn('scorers', '射手榜') + tabBtn('teams', '球队') + '</div>';
+
+    if (state.tab === 'table') html += renderStandings(ev, g);
+    else if (state.tab === 'sched') html += renderSchedule(ev, g);
+    else if (state.tab === 'ko') html += renderKo(ev, g);
+    else if (state.tab === 'scorers') html += renderScorers(ev, g);
+    else html += renderTeams(ev, g);
+
+    app.innerHTML = html;
+    bind(ev);
+  }
+  function tabBtn(k, label) {
+    return '<button data-tab="' + k + '" class="' + (state.tab === k ? 'on' : '') + '">' + label + '</button>';
+  }
+
+  /* 淘汰赛视图：按轮次树状展示 + 季军赛 */
+  function renderKo(ev, g) {
+    var ko = (ev.fixtures || []).filter(function (f) {
+      return f.stage === 'ko' && (!f.groupId || f.groupId === g.id);
+    }).sort(function (a, b) { return (a.round - b.round) || (a.seq - b.seq); });
+    if (!ko.length) return '<div class="panel"><div class="empty">该组还没有淘汰赛</div></div>';
+    var isDouble = ko.some(function (f) { return f.bracket; });
+    if (isDouble) {
+      function segTitle(br, r) {
+        var maxR = ko.filter(function (f) { return f.bracket === br; }).reduce(function (m, f) { return Math.max(m, f.round); }, 0);
+        if (br === 'wb') return r === maxR ? '胜者组决赛' : '胜者组 · 第 ' + r + ' 轮';
+        if (br === 'lb') return r === maxR ? '败者组决赛' : '败者组 · 第 ' + r + ' 轮';
+        return ko.some(function (f) { return f.bracket === 'gf' && f.round > 1; }) && r > 1 ? '总决赛加赛' : '总决赛';
+      }
+      var h2 = podiumHtml(ev, g, ko, false, true);
+      ['gf', 'wb', 'lb'].forEach(function (br) {
+        var rs = [];
+        ko.filter(function (f) { return f.bracket === br; }).forEach(function (f) { if (rs.indexOf(f.round) < 0) rs.push(f.round); });
+        rs.sort(function (x, y) { return y - x; });
+        rs.forEach(function (r2) {
+          var ttl = segTitle(br, r2);
+          var arr = ko.filter(function (f) { return f.bracket === br && f.round === r2; });
+          h2 += '<div class="panel"><div class="panel-h"><h2>' + esc(ttl) + '</h2><div class="sp"></div><span class="hint">' + arr.length + ' 场</span></div>';
+          arr.forEach(function (f) { h2 += matchCard(ev, f); });
+          h2 += '</div>';
+        });
+      });
+      return h2;
+    }
+    var rounds = [];
+    ko.forEach(function (f) { if (!f.third && rounds.indexOf(f.round) < 0) rounds.push(f.round); });
+    rounds.sort(function (a, b) { return a - b; });
+    var total = rounds.length ? rounds[rounds.length - 1] : 1;
+    function name(r) {
+      var left = total - r;
+      if (left === 0) return '决赛';
+      if (left === 1) return '半决赛';
+      if (left === 2) return '8 强赛';
+      if (left === 3) return '16 强赛';
+      return '第 ' + r + ' 轮';
+    }
+    var single = ko.length === 3 && rounds.length === 3 && ko.every(function (f) { return !f.third; });
+    var html = podiumHtml(ev, g, ko, single);
+    html += '<div class="panel"><div class="panel-h"><h2>' + esc(g.name) + ' 淘汰赛</h2>' +
+      '<div class="sp"></div><span class="hint">' + ko.length + ' 场</span></div>';
+    if (single) {
+      html += '<div class="hint" style="padding:0 16px 8px">3 队出线：决赛单循环，按积分定名次</div>';
+      ko.forEach(function (f) { html += matchCard(ev, f); });
+    } else {
+      rounds.forEach(function (r) {
+        var list = ko.filter(function (f) { return f.round === r && !f.third; });
+        if (!list.length) return;
+        html += '<div class="round-h">' + name(r) + '<span class="hint">· ' + list.length + ' 场</span></div>';
+        list.forEach(function (f) { html += matchCard(ev, f); });
+      });
+    }
+    var third = ko.filter(function (f) { return f.third; });
+    if (third.length) {
+      html += '<div class="round-h">季军赛<span class="hint">· 半决赛负方</span></div>';
+      third.forEach(function (f) { html += matchCard(ev, f); });
+    }
+    html += '</div>';
+    return html;
+  }
+
+  /* 积分榜 */
+  function renderStandings(ev, g) {
+    var gfx = (ev.fixtures || []).filter(function (f) { return f.groupId === g.id && f.stage !== 'ko'; });
+    var koExists = (ev.fixtures || []).some(function (f) { return f.stage === 'ko' && (!f.groupId || f.groupId === g.id); });
+    var stageDone = gfx.length > 0 && gfx.every(function (f) { return f.status === 'finished'; });
+    var banner = (stageDone && koExists) ? '<div class="panel"><div class="cb"><div class="hint">小组赛已结束，晋级队伍与对阵请点上方「淘汰赛」查看。</div></div></div>' : '';
+    var folded = stageDone && koExists;
+    var sg = state.sgid;
+    var rows = (ev.standings && ev.standings[g.id])
+      ? (sg ? (ev.standings[g.id].bySub[sg] || []) : ev.standings[g.id].all)
+      : MOCK.standings(ev, g.id, sg);
+    var c = ev.config.columns;
+    var html = banner + (folded ? '<details class="fold"><summary>积分榜已收起 — 点开查看</summary>' : '') + '<div class="panel">';
+    html += '<div class="panel-h"><h2>' + esc(g.name) + (sg ? ' · ' + esc(sg) + ' 组' : '') + ' 积分榜</h2><div class="sp"></div>';
+    html += '<div class="chips no-shot" style="padding:0">' +
+      '<div class="chip' + (!sg ? ' on' : '') + '" data-sg="">全部</div>';
+    g.subGroups.forEach(function (s) {
+      html += '<div class="chip' + (sg === s.id ? ' on' : '') + '" data-sg="' + s.id + '">' + esc(s.name) + '</div>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th style="text-align:left;padding-left:8px">名次 / 队伍</th><th>场次</th>' +
+      (c.win ? '<th>胜</th>' : '') + (c.draw ? '<th>平</th>' : '') + (c.loss ? '<th>负</th>' : '') +
+      (c.gf ? '<th class="opt">进</th>' : '') + (c.ga ? '<th class="opt">失</th>' : '') +
+      (c.gd ? '<th>净</th>' : '') + '<th>积分</th></tr></thead><tbody>';
+
+    if (!rows.length) html += '<tr><td colspan="9" class="empty">暂无数据</td></tr>';
+    var adv = (g.advance || 0);
+    rows.forEach(function (r, ri) {
+      if (ev.config.show && ev.config.show.tieRank === 0) r.rank = ri + 1;
+      var cls = r.rank === 1 ? 'top1' : r.rank === 2 ? 'top2' : r.rank === 3 ? 'top3' : '';
+      var qualified = adv > 0 && sg && r.p > 0 && r.rank <= adv;
+      html += '<tr class="' + cls + (qualified ? ' qualified' : '') + '">' +
+        '<td class="team-cell"><span class="rank">' + (r.p === 0 ? '—' : r.rank) + '</span> ' +
+        (r.team.slot ? '<span class="slot-tag">' + esc(r.team.slot) + '</span> ' : '') +
+        '<span class="dot" style="background:' + r.team.color + '"></span> ' +
+        '<span class="tname">' + esc(r.team.name) + '</span>' +
+        (r.ab ? '<span class="warn-dot" title="有弃权场次">⚠</span>' : '') +
+        (qualified ? '<span class="adv-tag">出线</span>' : '') + '</td>' +
+        '<td class="num">' + r.p + '</td>' +
+        (c.win ? '<td class="num">' + r.w + '</td>' : '') +
+        (c.draw ? '<td class="num">' + r.d + '</td>' : '') +
+        (c.loss ? '<td class="num">' + r.l + '</td>' : '') +
+        (c.gf ? '<td class="num opt">' + r.gf + '</td>' : '') +
+        (c.ga ? '<td class="num opt">' + r.ga + '</td>' : '') +
+        (c.gd ? '<td class="num">' + (r.gd > 0 ? '+' : '') + r.gd + '</td>' : '') +
+        '<td class="num pt">' + r.pts + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="hint" style="margin-top:10px">同分依次比：相互战绩 → 净胜球 → 进球数 → 胜场；⚠ 表示有弃权场次（按 0:3 计入）</div></div>';
+    if (folded) html += '</details>';
+    return html;
+  }
+
+  /* 淘汰赛胜负判定（与后端口径一致：点球优先，加时永远计入） */
+  function koWinner(f) {
+    if (!f || f.status !== 'finished') return null;
+    if (f.abandoned) return f.abandoned === 'home' ? 'away' : 'home';
+    if (f.penHome != null && f.penAway != null && f.penHome !== f.penAway) {
+      return f.penHome > f.penAway ? 'home' : 'away';
+    }
+    var hs = (f.homeScore == null ? 0 : f.homeScore) + (f.extraHome == null ? 0 : f.extraHome);
+    var as = (f.awayScore == null ? 0 : f.awayScore) + (f.extraAway == null ? 0 : f.extraAway);
+    if (hs > as) return 'home';
+    if (hs < as) return 'away';
+    return null;
+  }
+
+  /* 决赛打完 → 冠亚季军领奖台 */
+  function podiumHtml(ev, g, ko, single, dbl) {
+    if (dbl) {
+      var gfAll = ko.filter(function (f) { return f.bracket === 'gf'; }).sort(function (a, b) { return b.round - a.round; });
+      var gfF = gfAll[0];
+      if (!gfF || gfF.status !== 'finished') return '';
+      var wf = koWinner(gfF);
+      if (!wf) return '';
+      var nm2 = {};
+      (g.teams || []).forEach(function (t) { nm2[t.id] = t; });
+      function row2(emoji, tid, label) {
+        var tt = nm2[tid];
+        return '<div class="pod-row"><span class="pod-emoji">' + emoji + '</span>' +
+          '<span class="pod-name"><span class="dot" style="background:' + (tt ? tt.color : '#888') + '"></span>' + esc(tt ? tt.name : '—') + '</span>' +
+          '<span class="pod-label">' + label + '</span></div>';
+      }
+      var rows2 = row2('🥇', wf === 'home' ? gfF.homeTeamId : gfF.awayTeamId, '冠军') +
+        row2('🥈', wf === 'home' ? gfF.awayTeamId : gfF.homeTeamId, '亚军');
+      var lbAll = ko.filter(function (f) { return f.bracket === 'lb'; }).sort(function (a, b) { return b.round - a.round; });
+      var lbF = lbAll[0];
+      if (lbF && lbF.status === 'finished') {
+        var w3 = koWinner(lbF);
+        if (w3) rows2 += row2('🥉', w3 === 'home' ? lbF.awayTeamId : lbF.homeTeamId, '季军');
+      }
+      return '<div class="panel podium"><div class="panel-h"><h2>🏆 最终名次</h2></div>' + rows2 + '</div>';
+    }
+    var nm = {};
+    (g.teams || []).forEach(function (t) { nm[t.id] = t; });
+    function row(emoji, tid, label) {
+      var t = nm[tid];
+      return '<div class="pod-row"><span class="pod-emoji">' + emoji + '</span>' +
+        '<span class="pod-name"><span class="dot" style="background:' + (t ? t.color : '#888') + '"></span>' + esc(t ? t.name : '—') + '</span>' +
+        '<span class="pod-label">' + label + '</span></div>';
+    }
+    var rows = '';
+    if (single) {
+      /* 3 队单循环：按淘汰赛积分排 */
+      var allDone = ko.length === 3 && ko.every(function (f) { return f.status === 'finished'; });
+      if (!allDone) return '';
+      var pts = {};
+      ko.forEach(function (f) {
+        var w = koWinner(f);
+        var hs = (f.homeScore == null ? 0 : f.homeScore) + (f.extraHome == null ? 0 : f.extraHome);
+        var as = (f.awayScore == null ? 0 : f.awayScore) + (f.extraAway == null ? 0 : f.extraAway);
+        if (w === 'home') { pts[f.homeTeamId] = (pts[f.homeTeamId] || 0) + 3; }
+        else if (w === 'away') { pts[f.awayTeamId] = (pts[f.awayTeamId] || 0) + 3; }
+        else { pts[f.homeTeamId] = (pts[f.homeTeamId] || 0) + 1; pts[f.awayTeamId] = (pts[f.awayTeamId] || 0) + 1; }
+      });
+      var rank = Object.keys(pts).sort(function (a, b) { return pts[b] - pts[a]; });
+      rows = row('🥇', rank[0], '冠军') + row('🥈', rank[1], '亚军') + row('🥉', rank[2], '季军');
+    } else {
+      var nongThird = ko.filter(function (f) { return !f.third; });
+      var final = nongThird[nongThird.length - 1];
+      if (!final || final.status !== 'finished') return '';
+      var w = koWinner(final);
+      if (!w) return '';
+      var champ = w === 'home' ? final.homeTeamId : final.awayTeamId;
+      var runner = w === 'home' ? final.awayTeamId : final.homeTeamId;
+      rows = row('🥇', champ, '冠军') + row('🥈', runner, '亚军');
+      var tf = ko.filter(function (f) { return f.third; })[0];
+      if (tf && tf.status === 'finished') {
+        var w3 = koWinner(tf);
+        if (w3) rows += row('🥉', w3 === 'home' ? tf.homeTeamId : tf.awayTeamId, '季军');
+      }
+    }
+    return '<div class="panel podium"><div class="panel-h"><h2>🏆 最终名次</h2></div>' + rows + '</div>';
+  }
+
+  /* 赛程 */
+  function renderSchedule(ev, g) {
+    var gfs = ev.fixtures.filter(function (f) { return f.groupId === g.id && f.stage !== 'ko'; });
+    var kos = ev.fixtures.filter(function (f) { return f.stage === 'ko'; })
+      .sort(function (x, y) { return (x.round - y.round) || (x.seq - y.seq); });
+    var view = state.schedView || 'time';
+    var html = '<div class="chips no-shot" style="padding:0 0 12px">' +
+      '<div class="chip' + (view === 'time' ? ' on' : '') + '" data-sv="time">按时间场地</div>' +
+      '<div class="chip' + (view === 'round' ? ' on' : '') + '" data-sv="round">按轮次</div></div>';
+
+    if (view === 'time') return html + renderByTimeField(ev, g);
+
+    function secBox(title, list, open) {
+      if (!list.length) return '';
+      return '<div class="sec' + (open ? ' open' : '') + '"><div class="sec-h" data-sec>' +
+        '<span class="sec-t">' + title + '</span><span class="sec-arrow">▾</span></div>' +
+        '<div class="sec-b">' + list.map(function (f) { return matchCard(ev, f); }).join('') + '</div></div>';
+    }
+
+    var byGroup = !!(ev.config && ev.config.view && ev.config.view.groupStageBy === 'group');
+    html += '<div class="panel"><div class="panel-h"><h2>' + esc(g.name) + ' 小组赛</h2>' +
+      '<div class="sp"></div><span class="hint">' + gfs.length + ' 场</span></div>';
+    if (!gfs.length) html += '<div class="empty">该组还没有排赛程</div>';
+    if (byGroup) {
+      var subs2 = (g.subGroups && g.subGroups.length) ? g.subGroups.map(function (s) { return s.id; }) : [''];
+      subs2.forEach(function (sg) {
+        var list2 = gfs.filter(function (f) { return (f.subGroupId || '') === sg; })
+          .sort(function (x, y) { return (x.kickoff || '').localeCompare(y.kickoff || ''); });
+        if (!list2.length) return;
+        var done2 = list2.every(function (f) { return f.status === 'finished'; });
+        html += secBox(sg ? (sg + ' 组') : '全部', list2, !done2);
+      });
+    } else {
+      var byRound = {};
+      gfs.forEach(function (f) { (byRound[f.round] = byRound[f.round] || []).push(f); });
+      var rounds = Object.keys(byRound).sort(function (x, y) { return x - y; });
+      var gDoneAll = gfs.every(function (f) { return f.status === 'finished'; });
+      rounds.forEach(function (rd) {
+        var list = byRound[rd].slice().sort(function (x, y) { return (x.kickoff || '').localeCompare(y.kickoff || ''); });
+        var done = list.every(function (f) { return f.status === 'finished'; });
+        var pfx = (ev.config.labels && ev.config.labels.roundPrefix) || '第';
+        var sfx = (ev.config.labels && ev.config.labels.roundSuffix) || '轮';
+        html += secBox(pfx + rd + sfx, list, !done || !gDoneAll);
+      });
+    }
+    html += '</div>';
+
+    if (kos.length) {
+      var totalRounds = kos.reduce(function (m, f) { return Math.max(m, f.round); }, 1);
+      var rs = [];
+      kos.forEach(function (f) { if (rs.indexOf(f.round) < 0) rs.push(f.round); });
+      rs.sort(function (x, y) { return x - y; });
+      var firstOpen = null;
+      rs.forEach(function (r) {
+        var items = kos.filter(function (f) { return f.round === r; });
+        if (items.every(function (f) { return f.status === 'finished'; })) return;
+        if (firstOpen === null) firstOpen = r;
+      });
+      html += '<div class="panel"><div class="panel-h"><h2>淘汰赛</h2><div class="sp"></div>' +
+        '<span class="hint">' + kos.length + ' 场</span></div>';
+      rs.forEach(function (r) {
+        var items = kos.filter(function (f) { return f.round === r; });
+        var left = totalRounds - r;
+        var showLbl = !(ev.config && ev.config.showKoLabels === false);
+        var label = showLbl ? (left === 0 ? '决赛' : left === 1 ? '半决赛' : left === 2 ? '8 强赛' : left === 3 ? '16 强赛' : ('第 ' + r + ' 轮')) : ('第 ' + r + ' 轮');
+        var done = items.every(function (f) { return f.status === 'finished'; });
+        html += secBox(label, items, r === firstOpen);
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  /* 按时间·场地：当前组别，按 日期 → 节次 → 场地 排列 */
+  function renderByTimeField(ev, g) {
+    var gfs = ev.fixtures.filter(function (f) { return f.groupId === g.id && f.stage !== 'ko'; });
+    if (!gfs.length) return '<div class="panel"><div class="empty">该组还没有排赛程</div></div>';
+    var withT = gfs.filter(function (f) { return f.kickoff; });
+    var noT = gfs.filter(function (f) { return !f.kickoff; });
+    var html = '<div class="hint" style="padding:0 0 10px">' + esc(g.name) + ' · 按日期和节次排列 · 场地①（靠水池）/ 场地②（靠马路）</div>';
+    var byDate = {};
+    withT.forEach(function (f) {
+      var d = String(f.kickoff).slice(0, 10);
+      (byDate[d] = byDate[d] || []).push(f);
+    });
+    Object.keys(byDate).sort().forEach(function (d) {
+      var list = byDate[d].slice().sort(function (a, b) { return String(a.kickoff).localeCompare(String(b.kickoff)); });
+      var byClock = {};
+      list.forEach(function (f) {
+        var c = fmtClock(f.kickoff);
+        (byClock[c] = byClock[c] || []).push(f);
+      });
+      var inner = '';
+      Object.keys(byClock).sort().forEach(function (c) {
+        var pn = periodOf(c);
+        inner += '<div class="round-h">' + (pn ? '第' + pn + '节 · ' : '') + c +
+          '<span class="hint">· ' + byClock[c].length + ' 场</span></div>';
+        byClock[c].forEach(function (f) { inner += matchCard(ev, f); });
+      });
+      html += '<div class="panel"><div class="panel-h"><h2>' + esc(fmtDate(list[0].kickoff)) + '</h2>' +
+        '<div class="sp"></div><span class="hint">' + list.length + ' 场</span></div>' + inner + '</div>';
+    });
+    if (noT.length) {
+      var byG = {};
+      noT.forEach(function (f) {
+        var g0 = ev.groups.filter(function (x) { return x.id === f.groupId; })[0];
+        var gn = g0 ? g0.name : '其他';
+        (byG[gn] = byG[gn] || []).push(f);
+      });
+      html += '<div class="panel"><div class="panel-h"><h2>未排时间</h2><div class="sp"></div>' +
+        '<span class="hint">' + noT.length + ' 场</span></div>';
+      Object.keys(byG).forEach(function (gn) {
+        html += '<div class="round-h">' + esc(gn) + '<span class="hint">· ' + byG[gn].length + ' 场</span></div>';
+        byG[gn].sort(function (a, b) { return (a.round - b.round) || (a.seq - b.seq); })
+          .forEach(function (f) { html += matchCard(ev, f); });
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function winnerOf(f) {
+    if (f.status !== 'finished') return null;
+    if (f.abandoned) return f.abandoned === 'home' ? 'away' : 'home';
+    if (f.penHome != null && f.penAway != null && f.penHome !== f.penAway) return f.penHome > f.penAway ? 'home' : 'away';
+    if (f.homeScore == null || f.awayScore == null) return null;
+    if (f.homeScore > f.awayScore) return 'home';
+    if (f.homeScore < f.awayScore) return 'away';
+    return null;
+  }
+
+  function matchCard(ev, f, showGrade) {
+    var h = MOCK.teamName(ev, f.homeTeamId);
+    var a = MOCK.teamName(ev, f.awayTeamId);
+    var pitch = (ev.pitches.filter(function (p) { return p.id === f.pitchId; })[0] || {});
+    var live = f.status === 'live';
+    var done = f.status === 'finished';
+    var win = winnerOf(f);
+    var sc;
+    if (done || live) {
+      var hs = (f.homeScore == null ? 0 : f.homeScore) + (f.extraHome == null ? 0 : f.extraHome);
+      var as = (f.awayScore == null ? 0 : f.awayScore) + (f.extraAway == null ? 0 : f.extraAway);
+      var sub = '';
+      if (f.extraHome != null) sub += '<span>加时</span>';
+      if (f.penHome != null && f.penAway != null) sub += '<span>点球 ' + f.penHome + ':' + f.penAway + '</span>';
+      sc = '<div class="score-wrap"><div class="score">' +
+        '<span class="' + (win === 'home' ? 'w-d' : (win === 'away' ? 'l-d' : '')) + '">' + hs + '</span>' +
+        '<span class="vs"> : </span>' +
+        '<span class="' + (win === 'away' ? 'w-d' : (win === 'home' ? 'l-d' : '')) + '">' + as + '</span></div>' +
+        (sub ? '<div class="score-sub">' + sub + '</div>' : '') + '</div>';
+    } else if (f.status === 'postponed') {
+      sc = '<div class="score"><span class="vs">延期</span></div>';
+    } else {
+      sc = '<div class="score"><span class="vs">VS</span></div>';
+    }
+    var badge = live ? '<span class="badge live">LIVE</span>'
+      : done ? '<span class="badge done">完赛</span>'
+        : f.status === 'cancelled' ? '<span class="badge cancel">取消</span>'
+          : f.status === 'postponed' ? '<span class="badge cancel">延期</span>'
+            : '<span class="badge wait">未开始</span>';
+    var stageTxt = (f.stage && f.stage !== 'group')
+      ? esc(stageName(ev, f)) + (f.subGroupId ? ' · ' + esc(f.subGroupId) + ' 组' : '')
+      : esc(f.subGroupId) + ' 组 · ' + esc(ev.config.labels.roundPrefix) + esc(f.round) + esc(ev.config.labels.roundSuffix);
+    var extra = '';
+    if (f.extraHome != null && f.extraAway != null) extra += '<span class="tag">加时 ' + f.extraHome + ':' + f.extraAway + '</span>';
+    if (f.penHome != null && f.penAway != null) extra += '<span class="tag">点球 ' + f.penHome + ':' + f.penAway + '</span>';
+    var fi = fieldInfo(pitch.name);
+    var gradeName = '';
+    if (showGrade) {
+      var g0 = ev.groups.filter(function (x) { return x.id === f.groupId; })[0];
+      gradeName = g0 ? g0.name : '';
+    }
+    var per = periodTxt(f.kickoff);
+    var hCls = 'side' + (win === 'home' ? ' win' : (win === 'away' ? ' lose' : ''));
+    var aCls = 'side away' + (win === 'away' ? ' win' : (win === 'home' ? ' lose' : ''));
+    return '<div class="match' + (live ? ' live' : '') + '" data-fid="' + f.id + '">' +
+      '<div class="' + hCls + '"><span class="tn">' + (h.slot ? '<span class="slot-tag">' + esc(h.slot) + '</span> ' : '') + '<span class="dot" style="background:' + h.color + '"></span> ' + esc(h.name) +
+      (win === 'home' ? ' <span class="w-flag">胜</span>' : '') + '</span></div>' + sc +
+      '<div class="' + aCls + '"><span class="tn">' + (win === 'away' ? '<span class="w-flag">胜</span> ' : '') +
+      (a.slot ? '<span class="slot-tag">' + esc(a.slot) + '</span> ' : '') +
+      esc(a.name) + ' <span class="dot" style="background:' + a.color + '"></span></span></div>' +
+      '<div class="meta">' + badge +
+      (ev.config.show.kickoff ? '<span>' + fmtDate(f.kickoff) + (per ? ' · ' + per : '') + ' ' + fmtClock(f.kickoff) + '</span>' : '') +
+      (ev.config.show.pitch && pitch.name ? '<span class="field-tag ' + fi.cls + '">' + esc(fi.t) + (fi.loc ? '·' + fi.loc : '') + '</span>' : '') +
+      (showGrade && gradeName ? '<span>' + esc(gradeName) + '</span>' : '') +
+      '<span>' + stageTxt + '</span>' +
+      (f.abandoned ? '<span class="badge ab">弃权</span>' : '') + '</div></div>';
+  }
+
+  /* 射手榜 */
+  function collectScorers(ev, gid, scope) {
+    var map = {};
+    ev.fixtures.forEach(function (f) {
+      if (f.status !== 'finished') return;
+      if (scope === 'group' && f.groupId !== gid) return;
+      (f.goals || []).forEach(function (g) {
+        if (g.og) return;  // 乌龙球不计入球员射手榜
+        var tid = g.side === 'home' ? f.homeTeamId : f.awayTeamId;
+        var key = tid + '|' + g.player;
+        var row = map[key];
+        if (!row) { row = map[key] = { tid: tid, no: g.no || '', name: g.player, goals: 0, extra: 0 }; }
+        row.goals++;
+        if (g.extra) row.extra++;
+      });
+    });
+    var arr = Object.keys(map).map(function (k) { return map[k]; });
+    arr.sort(function (x, y) { return y.goals - x.goals || (x.name > y.name ? 1 : -1); });
+    var rank = 1;
+    arr.forEach(function (r, i) {
+      if (i > 0 && r.goals !== arr[i - 1].goals) rank = i + 1;
+      r.rank = rank;
+    });
+    return arr;
+  }
+
+  function renderScorers(ev, g) {
+    var scope = state.scope;
+    var rows = collectScorers(ev, g.id, scope);
+    var html = '<div class="panel"><div class="panel-h"><h2>射手榜</h2><div class="sp"></div>' +
+      '<div class="chips no-shot" style="padding:0">' +
+      '<div class="chip' + (scope === 'group' ? ' on' : '') + '" data-scope="group">' + esc(g.name) + '</div>' +
+      '<div class="chip' + (scope === 'all' ? ' on' : '') + '" data-scope="all">全赛事</div>' +
+      '</div></div>';
+    if (!rows.length) html += '<div class="empty">还没有进球记录（管理台录比分时可记进球队员）</div>';
+    else {
+      html += '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+        '<th style="text-align:left;padding-left:8px">名次 / 球员</th><th>队伍</th><th>进球</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        var t = MOCK.teamName(ev, r.tid);
+        var cls = r.rank === 1 ? 'top1' : r.rank === 2 ? 'top2' : r.rank === 3 ? 'top3' : '';
+        html += '<tr class="' + cls + '"><td class="team-cell"><span class="rank">' + r.rank + '</span> ' +
+          (r.no ? '<b class="sno">#' + esc(r.no) + '</b> ' : '') +
+          '<span class="tname">' + esc(r.name) + '</span>' +
+          (r.extra ? ' <span class="tag" style="font-size:10px">含加时</span>' : '') + '</td>' +
+          '<td style="font-size:12.5px;color:var(--dim)"><span class="dot" style="background:' + t.color + '"></span> ' + esc(t.name) + '</td>' +
+          '<td class="num pt">' + r.goals + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      html += '<div class="hint" style="margin-top:10px">' +
+        (scope === 'group' ? '当前：' + esc(g.name) + ' 射手榜' : '当前：全赛事射手榜（跨所有组别）') + '；只统计已完赛场次</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  /* 球队 */
+  function renderTeams(ev, g) {
+    var html = '<div class="panel"><div class="panel-h"><h2>' + esc(g.name) + ' 球队</h2>' +
+      '<div class="sp"></div><span class="hint">' + g.teams.length + ' 支队伍</span></div>';
+    g.teams.forEach(function (t) {
+      html += '<div class="team-card">' +
+        '<div class="tc-head"><span class="dot" style="background:' + t.color + '"></span>' +
+        '<b>' + esc(t.name) + '</b>' +
+        (t.subGroupId ? '<span class="tag">' + esc(t.subGroupId) + ' 组</span>' : '') +
+        '<span class="sp"></span><span class="hint">' + (t.players || []).length + ' 名队员</span></div>' +
+        '<div class="tc-row"><span class="k">领队</span><span>' + esc(t.manager || '—') + '</span></div>' +
+        '<div class="tc-row"><span class="k">教练</span><span>' +
+        ((t.coaches && t.coaches.length) ? t.coaches.map(function (c) { return esc(c.name); }).join('、') : '—') + '</span></div>' +
+        ((t.players && t.players.length)
+          ? '<div class="tc-players">' + t.players.map(function (p) {
+            return '<span class="pchip">' + (p.no ? '<b>#' + esc(p.no) + '</b> ' : '') + esc(p.name) + '</span>';
+          }).join('') + '</div>'
+          : '<div class="tc-row"><span class="k">队员</span><span class="hint">未录入名单</span></div>') +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  /* ---------------- 详情 ---------------- */
+  function openMatch(ev, f) {
+    var h = MOCK.teamName(ev, f.homeTeamId);
+    var a = MOCK.teamName(ev, f.awayTeamId);
+    var pitch = (ev.pitches.filter(function (p) { return p.id === f.pitchId; })[0] || {});
+    var done = f.status === 'finished' || f.status === 'live';
+    var win = winnerOf(f);
+    var stageTxt = (f.stage && f.stage !== 'group')
+      ? esc(stageName(ev, f)) + (f.subGroupId ? ' · ' + esc(f.subGroupId) + ' 组' : '')
+      : esc(f.subGroupId) + ' 组 · ' + esc(ev.config.labels.roundPrefix) + esc(f.round) + esc(ev.config.labels.roundSuffix);
+    var html = '<h3 style="margin-bottom:2px">' + esc(h.name) + ' vs ' + esc(a.name) + '</h3>' +
+      '<p style="margin:0 0 14px">' + esc(ev.groups.filter(function (g) { return g.id === f.groupId; })[0].name) +
+      ' · ' + stageTxt + ' · ' + fmtDate(f.kickoff) + ' ' + fmtClock(f.kickoff) +
+      (pitch.name ? ' · ' + esc(pitch.name) : '') + '</p>' +
+      '<div style="text-align:center;padding:8px 0 16px">' +
+      '<div style="font-family:var(--mono);font-size:44px;font-weight:800;letter-spacing:2px"' +
+      (win ? ' class="win-num"' : '') + '>' +
+      (done ? (function () { var e = MOCK.effectiveScore(f, ev.config); return e.hs + ' : ' + e.as; })() : 'VS') + '</div>';
+    if (win) {
+      html += '<div style="font-size:12.5px;color:var(--amber);margin-top:4px">' +
+        '胜者：' + esc(win === 'home' ? h.name : a.name) + '</div>';
+    }
+    if (f.extraHome != null && f.extraAway != null) {
+      html += '<div style="font-size:13px;color:var(--amber)">加时 ' + f.extraHome + ' : ' + f.extraAway + '</div>';
+    }
+    if (f.penHome != null && f.penAway != null) {
+      html += '<div style="font-size:13px;color:var(--cyan)">点球 ' + f.penHome + ' : ' + f.penAway + '</div>';
+    }
+    if (f.abandoned) html += '<div style="font-size:12px;color:var(--amber)">弃权（按 0:3 判负）</div>';
+    if ((f.cards || []).length) {
+      html += '<div style="font-size:12px;color:var(--amber)">红黄牌：' + f.cards.map(function (c) {
+        return (c.side === 'away' ? '客 ' : '主 ') + (c.no || '') + ' ' + (c.player || '') + (c.type === 'red' ? '(红)' : '(黄)');
+      }).join('，') + '</div>';
+      /* 停赛提示：按 config.discipline 聚合该球员累计牌数（跨该赛事全部完赛+本场） */
+      var d0 = (ev.config && ev.config.discipline) || {};
+      var yN = d0.yellowToSuspend, rN = d0.redSuspendGames;
+      if ((yN && yN > 0) || (rN && rN > 0)) {
+        var tally = {};
+        (ev.fixtures || []).forEach(function (ff) {
+          (ff.cards || []).forEach(function (cc) {
+            var key = (cc.side === 'away' ? 'a|' : 'h|') + (cc.no || '') + '|' + (cc.player || '');
+            var t0 = tally[key] = tally[key] || { y: 0, r: 0, no: cc.no || '', player: cc.player || '', side: cc.side };
+            if (cc.type === 'red') t0.r++; else t0.y++;
+          });
+        });
+        var hits = [];
+        Object.keys(tally).forEach(function (k) {
+          var t0 = tally[k];
+          if (t0.r > 0 && rN > 0) hits.push('主客 ' + (t0.no ? '#' + t0.no + ' ' : '') + t0.player + ' 红牌停赛 ' + rN + ' 场');
+          else if (yN > 0 && t0.y >= yN && t0.y % yN === 0) hits.push('主客 ' + (t0.no ? '#' + t0.no + ' ' : '') + t0.player + ' 累计 ' + t0.y + ' 黄，停赛 1 场');
+        });
+        if (hits.length) html += '<div style="font-size:12px;color:#fca5a5;margin-top:2px">🚫 ' + esc(hits.join('；')) + '</div>';
+      }
+    }
+    html += '</div>';
+
+    if (ev.config.show.goals) {
+      var gs = (f.goals || []).slice().sort(function (x, y) { return x.min - y.min; });
+      if (gs.length) {
+        html += '<div style="font-size:12px;color:var(--dim);margin-bottom:8px">进球</div>';
+        gs.forEach(function (g) {
+          var sideName = g.side === 'home' ? h.name : a.name;
+          var col = g.side === 'home' ? h.color : a.color;
+          html += '<div class="kv"><span class="k"><span class="dot" style="background:' + col + '"></span> ' +
+            (g.no ? '<b style="color:var(--cyan);font-family:var(--mono)">#' + esc(g.no) + '</b> ' : '') +
+            esc(g.player) + (g.og ? ' <span style="color:#fbbf24">(乌龙)</span>' : '') + '<span class="hint"> · ' + esc(sideName) + '</span></span>' +
+            '<span class="num" style="font-family:var(--mono)">' + (g.extra ? '加时 ' : '') + (g.min == null ? '' : g.min + "'") + '</span></div>';
+        });
+      } else if (done) {
+        html += '<div class="hint">这场比赛还没有记录进球队员</div>';
+      }
+    }
+    html += '<div style="display:flex;justify-content:flex-end;margin-top:16px">' +
+      '<button class="btn ghost" id="mClose">关闭</button></div>';
+    $('#matchBody').innerHTML = html;
+    $('#matchMask').classList.add('on');
+    $('#mClose').onclick = function () { $('#matchMask').classList.remove('on'); };
+  }
+  $('#matchMask').onclick = function (e) { if (e.target === this) this.classList.remove('on'); };
+
+  /* ---------------- 绑定 ---------------- */
+  function bind(ev) {
+    Array.prototype.forEach.call(app.querySelectorAll('[data-g]'), function (el) {
+      el.onclick = function () { state.gid = el.dataset.g; state.sgid = ''; renderEvent(getEv(state.evId)); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-tab]'), function (el) {
+      el.onclick = function () { state.tab = el.dataset.tab; state.userTab = true; renderEvent(getEv(state.evId)); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-sg]'), function (el) {
+      el.onclick = function () { state.sgid = el.dataset.sg; renderEvent(getEv(state.evId)); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-scope]'), function (el) {
+      el.onclick = function () { state.scope = el.dataset.scope; renderEvent(getEv(state.evId)); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-sv]'), function (el) {
+      el.onclick = function () { state.schedView = el.dataset.sv; renderEvent(getEv(state.evId)); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.match[data-fid]'), function (el) {
+      el.onclick = function () {
+        var evv = getEv(state.evId);
+        var f = evv.fixtures.filter(function (x) { return x.id === el.dataset.fid; })[0];
+        if (f) openMatch(evv, f);
+      };
+    });
+  }
+
+  /* ---------------- 口令 ---------------- */
+  var gateEv = null;
+  function showGate(ev) {
+    gateEv = ev;
+    $('#gateMask').classList.add('on');
+    $('#gateInput').value = '';
+    $('#btnBack').style.display = '';
+    $('#btnRules').style.display = 'none';
+    setTimeout(function () { $('#gateInput').focus(); }, 80);
+    app.innerHTML = '';
+    $('#evName').textContent = ev.name;
+    $('#evMeta').textContent = '该赛事需要访问口令';
+  }
+  function hideGate() { $('#gateMask').classList.remove('on'); }
+  $('#gateForm').onsubmit = function (e) {
+    e.preventDefault();
+    var v = $('#gateInput').value.trim();
+    API.access(gateEv.id, v).then(function (j) {
+      if (j && j.ok) {
+        localStorage.setItem('acc_' + gateEv.id, '1');
+        hideGate();
+        location.reload();
+      } else {
+        toast((j && j.error) || '口令不对，再试一次');
+        $('#gateInput').value = '';
+      }
+    });
+  };
+  $('#gateBack').onclick = function () { hideGate(); location.hash = '#/'; };
+
+  /* ---------------- 顶栏 ---------------- */
+  $('#btnBack').onclick = function () { location.hash = '#/'; };
+  $('#btnShot').onclick = function () {
+    document.body.classList.toggle('shot');
+    this.textContent = document.body.classList.contains('shot') ? '退出截图' : '截图';
+  };
+
+  $('#btnCal').onclick = function () {
+    if (!state.evId) { toast('先选赛事'); return; }
+    window.open('/league/api/events/' + encodeURIComponent(state.evId) + '/ics', '_blank');
+  };
+  $('#btnPrint').onclick = function () { window.print(); };
+  setInterval(function () {
+    if (document.body.classList.contains('shot') || !state.evId) return;
+    API.getEvent(state.evId).then(function (nu) {
+      if (!nu) return;
+      var old = getEv(state.evId);
+      if (old && old.rev === nu.rev) return;
+      var i2 = -1;
+      EVENTS.forEach(function (e, i3) { if (e.id === nu.id) i2 = i3; });
+      if (i2 >= 0) EVENTS[i2] = nu;
+      renderEvent(nu);
+      var h = document.getElementById('autoHint');
+      if (h) { h.textContent = '已自动更新 ' + new Date().toTimeString().slice(0, 5); h.style.opacity = 1;
+        setTimeout(function () { h.style.opacity = 0; }, 4000); }
+    });
+  }, 30000);
+  var xs = $('#exitShot');
+  if (xs) xs.onclick = function () {
+    document.body.classList.remove('shot');
+    $('#btnShot').textContent = '截图';
+  };
+  $('#btnRefresh').onclick = function () { toast('正在刷新…'); boot(); };
+  $('#btnRules').onclick = function () {
+    var ev = getEv(state.evId);
+    if (!ev) return;
+    $('#rulesBody').innerHTML = '<h3>赛事规则</h3><p>' + esc(ev.name) + '</p>' +
+      '<div style="font-size:13.5px;line-height:1.9">' + esc(ev.config.rulesText || '') + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;margin-top:16px">' +
+      '<button class="btn ghost" id="rClose">关闭</button></div>';
+    $('#rulesMask').classList.add('on');
+    $('#rClose').onclick = function () { $('#rulesMask').classList.remove('on'); };
+  };
+  $('#rulesMask').onclick = function (e) { if (e.target === this) this.classList.remove('on'); };
+
+  function nowStr() {
+    var d = new Date();
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  var THEME = { cyan: '#22d3ee', blue: '#3b82f6', orange: '#fb923c', green: '#22c55e' };
+  function applyTheme(k) {
+    document.documentElement.style.setProperty('--cyan', THEME[k] || THEME.cyan);
+  }
+  var refreshTimer = null;
+  function scheduleRefresh(ev) {
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    var sec = ev && ev.config ? (ev.config.refreshSec || 0) : 0;
+    if (!sec) return;
+    refreshTimer = setInterval(function () {
+      if (document.hidden) return;
+      $('#updTime').textContent = nowStr();
+      boot();
+    }, sec * 1000);
+  }
+
+  /* 分块折叠（事件委托，重绘后依然有效） */
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('.sec-h');
+    if (!h) return;
+    var box = h.parentNode;
+    if (box && box.classList) box.classList.toggle('open');
+  });
+
+  window.addEventListener('hashchange', function () { state.sgid = ''; render(); });
+  /* 启动：优先从后端拉数据，失败回落到本地假数据 */
+  function boot() {
+    API.list().then(function (j) {
+      if (!j || !j.ok) throw new Error('fetch');
+      return Promise.all(j.events.map(function (e) { return API.getEvent(e.id); }))
+        .then(function (list) {
+          EVENTS = j.events.map(function (sum, i) {
+            var full = list[i];
+            if (full) return full;
+            return { id: sum.id, name: sum.name, status: sum.status, startDate: sum.startDate,
+                     endDate: sum.endDate, venue: sum.venue, __locked: true,
+                     groups: [], fixtures: [], config: { labels: {} } };
+          });
+          EVENTS.forEach(function (e) { if (typeof MOCK !== 'undefined' && MOCK.applyDraft) MOCK.applyDraft(e); });
+          render();
+        });
+    }).catch(function () {
+      if (typeof MOCK === 'undefined' || !MOCK.events || !MOCK.events.length) {
+        app.innerHTML = '<div class="panel"><div class="empty" style="padding:40px 0">暂时连不上服务器，请稍后刷新</div></div>';
+        return;
+      }
+      EVENTS = MOCK.events;
+      EVENTS.forEach(function (e) { MOCK.applyDraft(e); });
+      render();
+    });
+  }
+  boot();
+})();
+
+
+</script>
+</body>
+</html>
+
+
