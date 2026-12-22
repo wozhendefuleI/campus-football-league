@@ -57,7 +57,7 @@ node dev-server.js
 
 ```bash
 # systemd 服务示例见 docs/DEPLOY.md
-LEAGUE_INIT_PASSWORD=你的密码 node server/dev-server.js --port 8765
+LEAGUE_INIT_PASSWORD=你的密码 node server/dev-server.js --port 3000
 ```
 
 推荐套一层 nginx 反代（见 docs/DEPLOY.md）。数据全部存在 `server/league/league.json` 单文件里，`cp` 一下就是完整备份；也可以直接用系统自带的分层备份接口。

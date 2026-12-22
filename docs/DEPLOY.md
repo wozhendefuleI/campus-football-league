@@ -4,10 +4,10 @@
 
 ```bash
 cd server
-LEAGUE_INIT_PASSWORD=你的管理密码 PORT=8765 node dev-server.js
+LEAGUE_INIT_PASSWORD=你的管理密码 PORT=3000 node dev-server.js
 ```
 
-服务起来后 `http://服务器IP:8765` 即可访问。数据与备份都在 `server/league/` 内。
+服务起来后 `http://服务器IP:3000` 即可访问。数据与备份都在 `server/league/` 内。
 
 ## systemd 服务
 
@@ -22,7 +22,7 @@ Type=simple
 User=www-data
 WorkingDirectory=/opt/football-league/server
 Environment=LEAGUE_INIT_PASSWORD=换成你的密码
-Environment=PORT=8765
+Environment=PORT=3000
 ExecStart=/usr/bin/node dev-server.js
 Restart=always
 RestartSec=3
@@ -43,7 +43,7 @@ server {
     listen 80;
     server_name your.domain.com;
     location / {
-        proxy_pass http://127.0.0.1:8765;
+        proxy_pass http://127.0.0.1:3000;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
